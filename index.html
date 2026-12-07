@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄健 · 技术美术作品集 | UE5 宿舍火灾实训系统 · 毕业设计</title>
+<meta name="description" content="黄健的技术美术作品集。主案例：基于 UE5 的大学宿舍火灾灭火实训虚拟仿真系统（62,945 行 C++、195 项自动化测试、分步语音教程、双手骨骼持物、湿毛巾与低姿撤离、10 项语音复盘）；支撑案例：Blender 程序化建模管线、Lightmap UV 自动化修复、12 机位量化验收与纯 C++ UMG 界面体系重构。">
+<meta name="theme-color" content="#070B0E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="黄健 · 技术美术作品集">
+<meta property="og:description" content="UE5 宿舍火灾灭火实训仿真系统 · 62,945 行 C++ · 195 项自动化测试 0 失败 · 10 项过程评分与全流程交互体验">
+<meta property="og:image" content="assets/scene-fire-clean.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070B0E'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' fill='none' stroke='%2345C7B8' stroke-opacity='.6'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' fill='%2345C7B8' text-anchor='middle'%3EHJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+:root{
+  --bg:#070B0E;
+  --bg-2:#0B1216;
+  --panel:#0E161B;
+  --panel-2:#121D23;
+  --line:rgba(232,242,240,.10);
+  --line-strong:rgba(232,242,240,.18);
+  --ink:#E9EFEE;
+  --ink-soft:#C3D0CE;
+  --dim:#8C9DA0;
+  --dim-2:#65777B;
+  --teal:#45C7B8;
+  --teal-deep:#0F4C5C;
+  --amber:#E39A5C;
+  --red:#D96A52;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Consolas,"Courier New",monospace;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(69,199,184,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(69,199,184,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  pointer-events:none;
+  z-index:0;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%);
+}
+::selection{background:rgba(69,199,184,.25);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 32px;position:relative;z-index:1}
+.mono{font-family:var(--mono);letter-spacing:.08em}
+.kicker{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+.rule{height:1px;background:var(--line);border:0}
+
+/* ---------------- 顶部导航 ---------------- */
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,11,14,.86);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 32px;
+  height:62px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:32px;height:32px;flex:0 0 32px;
+  display:grid;place-items:center;
+  border:1px solid var(--line-strong);
+  font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--teal);
+  background:linear-gradient(145deg,rgba(69,199,184,.12),transparent 70%);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.06em}
+.brand-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim-2);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{
+  font-size:13px;color:var(--dim);padding:6px 12px;border-radius:2px;
+  transition:color .18s ease,background .18s ease;
+  white-space:nowrap;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.nav-links a.is-active{color:var(--teal)}
+
+/* ---------------- 首屏 ---------------- */
+.hero{padding:72px 0 0;position:relative}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:start;
+}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px rgba(69,199,184,.7);flex:0 0 6px}
+.hero-eyebrow .kicker{color:var(--ink-soft);letter-spacing:.18em}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(54px,7.2vw,92px);
+  line-height:.98;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+.hero h1 em{
+  display:block;
+  font-style:normal;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.4em;
+  color:var(--dim);
+  margin-top:20px;
+}
+.hero-role{
+  margin-top:26px;
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--line-strong);
+  padding:7px 14px;
+  font-size:13.5px;letter-spacing:.04em;color:var(--ink);
+  background:linear-gradient(90deg,rgba(69,199,184,.10),transparent);
+}
+.hero-role .sep{color:var(--dim-2)}
+.hero-lead{
+  margin-top:26px;
+  font-size:15px;line-height:1.85;color:var(--ink-soft);
+  max-width:34em;
+  overflow-wrap:anywhere;
+}
+.hero-lead b{font-weight:700;color:#fff}
+.hero-lead .num{font-family:var(--mono);color:var(--teal);font-size:14px}
+.hero-actions{display:flex;align-items:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:11px 20px;font-size:13px;letter-spacing:.06em;
+  border:1px solid var(--line-strong);
+  transition:all .2s ease;
+}
+.btn-primary{background:var(--teal);color:#04100F;border-color:var(--teal);font-weight:700}
+.btn-primary:hover{background:#63DED0;border-color:#63DED0;transform:translateY(-1px)}
+.btn-ghost{color:var(--ink-soft)}
+.btn-ghost:hover{color:#fff;border-color:rgba(232,242,240,.4);background:rgba(255,255,255,.04)}
+.hero-meta{
+  margin-top:38px;display:flex;gap:26px;flex-wrap:wrap;
+  padding-top:20px;border-top:1px solid var(--line);
+}
+.hero-meta div{display:flex;flex-direction:column;gap:3px}
+.hero-meta span:first-child{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim-2);text-transform:uppercase}
+.hero-meta span:last-child{font-size:13px;color:var(--ink-soft)}
+
+.hero-media{position:relative}
+.plate{
+  position:relative;
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:10px;
+}
+.plate::before,.plate::after{
+  content:"";position:absolute;width:14px;height:14px;
+  border:1px solid var(--teal);opacity:.5;
+}
+.plate::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.plate::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.plate img{width:100%;height:auto;filter:saturate(.94) contrast(1.02)}
+.plate video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#05080A;object-fit:cover}
+.plate figcaption{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 2px 2px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim-2);
+}
+.plate figcaption b{color:var(--ink-soft);font-weight:400}
+.hero-plate-wrap{padding-top:8px}
+.hero-vertical{
+  position:absolute;right:-18px;top:0;bottom:0;
+  writing-mode:vertical-rl;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;color:var(--dim-2);
+  display:flex;align-items:center;
+}
+
+/* ---------------- 指标条 ---------------- */
+.metrics{
+  margin-top:74px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+}
+.metric{
+  padding:24px 22px 26px;
+  border-right:1px solid var(--line);
+  position:relative;
+}
+.metric:last-child{border-right:0}
+.metric-val{
+  font-family:var(--mono);font-size:26px;line-height:1.15;color:var(--ink);
+  letter-spacing:-.02em;
+}
+.metric-val small{font-size:12px;color:var(--dim);letter-spacing:0;margin-left:4px}
+.metric-label{margin-top:8px;font-size:12px;color:var(--ink-soft);letter-spacing:.02em}
+.metric-note{margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim-2)}
+.metric:nth-child(2n) .metric-val{color:var(--teal)}
+
+/* ---------------- 通用节 ---------------- */
+.section{padding:96px 0 0}
+.section--tight{padding-top:72px}
+.sec-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;gap:24px;
+  padding-bottom:18px;border-bottom:1px solid var(--line-strong);
+  margin-bottom:44px;
+}
+.sec-head h2{
+  font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:700;
+  letter-spacing:.02em;line-height:1.2;
+}
+.sec-head h2 small{
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+  color:var(--dim-2);margin-top:10px;font-weight:400;text-transform:uppercase;
+}
+.sec-aside{font-size:12.5px;color:var(--dim);max-width:26em;text-align:right;line-height:1.7}
+
+/* ---------------- 案例 ---------------- */
+.case{
+  position:relative;
+  padding:56px 0 0;
+  scroll-margin-top:80px;
+}
+.case:first-of-type{padding-top:0}
+.case-head{
+  display:grid;
+  grid-template-columns:78px minmax(0,1fr) auto;
+  gap:22px;align-items:start;
+  padding:28px 0 22px;
+  border-top:1px solid var(--line-strong);
+}
+.case-no{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--dim-2);
+  padding-top:8px;
+}
+.case-no b{display:block;font-size:30px;color:var(--ink);letter-spacing:0;line-height:1;font-weight:400;margin-top:8px}
+.case-title h3{
+  font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.3;letter-spacing:.01em;
+}
+.case-sub{margin-top:9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim)}
+.case-tags{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding-top:6px}
+.tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  padding:4px 9px;border:1px solid var(--line-strong);color:var(--ink-soft);white-space:nowrap;
+}
+.tag--core{border-color:rgba(227,154,92,.45);color:var(--amber)}
+.tag--prog{border-color:rgba(217,106,82,.4);color:var(--red)}
+.case-body{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:start}
+.case-body--rev .case-media{order:2}
+.case-body--rev .case-text{order:1}
+.case-media{position:sticky;top:88px}
+.case-media .plate{background:var(--panel)}
+.case-media .stack{display:grid;gap:14px}
+.case-media .caption{
+  margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--dim-2);line-height:1.8;
+}
+.case-text{min-width:0}
+.spec{border-top:1px solid var(--line)}
+.spec-row{
+  display:grid;grid-template-columns:64px minmax(0,1fr);
+  gap:18px;padding:14px 0;border-bottom:1px solid var(--line);
+}
+.spec-row dt{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim-2);padding-top:2px;
+}
+.spec-row dd{font-size:13.5px;line-height:1.8;color:var(--ink-soft)}
+.spec-row dd b{color:#fff;font-weight:700}
+.spec-row dd .n{font-family:var(--mono);color:var(--teal);font-size:12.5px}
+.spec-row--trial dd{color:var(--ink-soft)}
+.spec-row--review dd{color:var(--dim);font-size:13px}
+.case-text .spec-row:last-child{border-bottom:0}
+
+/* 数据条 */
+.chart{margin-top:26px;padding:18px 0 4px}
+.chart-title{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim-2);margin-bottom:16px;flex-wrap:wrap}
+.bar-row{display:grid;grid-template-columns:118px minmax(0,1fr) 68px;gap:12px;align-items:center;padding:5px 0}
+.bar-label{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.bar-track{height:9px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,rgba(69,199,184,.45),var(--teal));transition:width 1.1s cubic-bezier(.16,.84,.3,1)}
+.bar.is-warn{background:linear-gradient(90deg,rgba(217,106,82,.4),var(--red))}
+.bar.is-amber{background:linear-gradient(90deg,rgba(227,154,92,.4),var(--amber))}
+.bar.is-zero{background:rgba(69,199,184,.15);outline:1px solid rgba(69,199,184,.35)}
+.bar-val{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);text-align:right}
+.bar-row.zero .bar-val{color:var(--teal)}
+
+/* 漏斗 */
+.funnel{margin-top:26px;border:1px solid var(--line);background:rgba(14,22,27,.6);padding:22px 22px 18px}
+.funnel-head{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim-2);margin-bottom:18px}
+.funnel-step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.funnel-step:first-of-type{border-top:0}
+.funnel-step .f-label{font-size:12px;color:var(--dim)}
+.funnel-step .f-val{font-family:var(--mono);font-size:20px;color:var(--ink)}
+.funnel-step .f-val small{font-size:10px;color:var(--dim-2);margin-left:6px}
+.funnel-step.is-out .f-val{color:var(--teal)}
+
+/* 规格数字组 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:24px;background:var(--line);border:1px solid var(--line)}
+.nums div{background:var(--bg);padding:14px 16px}
+.nums b{display:block;font-family:var(--mono);font-size:19px;color:var(--teal);line-height:1.2}
+.nums span{display:block;margin-top:5px;font-size:11px;color:var(--dim)}
+
+/* 进行中 */
+.wip{
+  border:1px solid rgba(217,106,82,.28);
+  background:linear-gradient(135deg,rgba(217,106,82,.07),transparent 55%);
+  padding:24px;
+}
+.wip-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--red)}
+.wip-list{margin-top:16px;display:grid;gap:12px}
+.wip-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.wip-item .wip-k{font-family:var(--mono);font-size:11px;color:var(--dim-2);padding-top:1px}
+.wip-item p{font-size:13px;color:var(--ink-soft);line-height:1.75}
+.wip-item p b{color:#fff;font-weight:700}
+
+/* ---------------- 主案例 ---------------- */
+.feature{padding-top:88px}
+.feature-head{max-width:980px}
+.feature-head .kicker{color:var(--teal)}
+.feature-head h2{
+  margin-top:18px;
+  font-family:var(--serif);
+  font-size:clamp(34px,4.6vw,58px);
+  line-height:1.2;font-weight:900;letter-spacing:.01em;
+}
+.feature-head h2 span{color:var(--teal)}
+.feature-head p{
+  margin-top:20px;font-size:14.5px;line-height:1.9;color:var(--ink-soft);max-width:46em;
+}
+.feature-meta{
+  display:flex;gap:0;flex-wrap:wrap;margin-top:24px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim-2);
+}
+.feature-meta span{border-left:1px solid var(--line-strong);padding:0 14px;line-height:1.6}
+.feature-meta span:first-child{border-left:0;padding-left:0;color:var(--ink-soft)}
+.video-wrap{margin-top:42px}
+.video-slot{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;
+  border:1px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(15,76,92,.40),transparent 62%),
+    linear-gradient(160deg,#0D171C,#070C0F 66%);
+  overflow:hidden;
+}
+.video-slot::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(69,199,184,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(69,199,184,.05) 1px,transparent 1px);
+  background-size:46px 46px;opacity:.8;
+}
+.video-slot::after{
+  content:"";position:absolute;inset:14px;border:1px dashed rgba(232,242,240,.13);pointer-events:none;
+}
+video.video-slot{object-fit:cover;background:#000}
+.vs-top,.vs-foot{
+  position:absolute;left:24px;right:24px;z-index:2;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim-2);
+}
+.vs-top{top:24px}
+.vs-foot{bottom:24px}
+.vs-center{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  text-align:center;padding:40px 24px;
+}
+.vs-play{
+  width:76px;height:76px;border-radius:50%;
+  border:1px solid rgba(69,199,184,.55);
+  background:rgba(69,199,184,.07);
+  box-shadow:0 0 60px rgba(69,199,184,.16),inset 0 0 24px rgba(69,199,184,.08);
+  display:grid;place-items:center;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.vs-play span{
+  width:0;height:0;margin-left:5px;
+  border-top:10px solid transparent;border-bottom:10px solid transparent;
+  border-left:16px solid var(--teal);
+}
+.video-slot:hover .vs-play{transform:scale(1.05);border-color:var(--teal)}
+.vs-title{font-family:var(--serif);font-size:clamp(18px,2.4vw,26px);font-weight:700;letter-spacing:.06em}
+.vs-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);line-height:1.9}
+.video-chips{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;
+}
+.video-chips span{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-soft);
+  border:1px solid var(--line);padding:5px 10px;
+}
+.video-chips span b{color:var(--teal);font-weight:400;margin-right:6px}
+.feature-stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.fstat{padding:20px 22px;border-right:1px solid var(--line)}
+.fstat:last-child{border-right:0}
+.fstat b{
+  display:block;font-family:var(--mono);font-size:23px;line-height:1.2;font-weight:400;color:var(--teal);
+  letter-spacing:-.01em;
+}
+.fstat span{display:block;margin-top:7px;font-size:11.5px;color:var(--dim);line-height:1.6}
+.feature-body{
+  display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:start;margin-top:44px;
+}
+.feature-body .case-media{position:static}
+
+/* ---------------- 核心交互系统矩阵 ---------------- */
+.interact-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  margin-top:44px;padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.interact-head h3{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.03em}
+.interact-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim-2);text-transform:uppercase}
+.interact-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);border-top:0;
+}
+.icard{background:var(--bg);padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.icard-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.icard-id{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--teal)}
+.icard-mod{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim-2)}
+.icard h4{font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+.icard p{font-size:12.5px;line-height:1.8;color:var(--ink-soft)}
+.icard p b{color:#fff;font-weight:700}
+.icard-chips{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line)}
+.icard-chips span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-soft);
+  border:1px solid var(--line-strong);padding:3px 7px;background:rgba(255,255,255,.02);
+}
+
+/* ---------------- 能力 ---------------- */
+.skills{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill{
+  display:grid;grid-template-columns:200px minmax(0,1fr);
+  gap:28px;background:var(--bg);padding:22px 24px;align-items:start;
+}
+.skill h3{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.04em}
+.skill h3 span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim-2);margin-top:5px;font-weight:400;text-transform:uppercase}
+.skill p{font-size:13px;line-height:1.85;color:var(--ink-soft)}
+.skill p em{font-style:normal;color:var(--teal);font-family:var(--mono);font-size:12px}
+
+/* ---------------- 方法 ---------------- */
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.method{background:var(--bg);padding:26px 24px 24px}
+.method .m-no{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim-2)}
+.method h3{font-family:var(--serif);font-size:18px;font-weight:700;margin-top:14px;line-height:1.4}
+.method p{margin-top:10px;font-size:12.5px;line-height:1.8;color:var(--dim)}
+.method .m-val{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--teal);border-top:1px solid var(--line);padding-top:12px}
+.quote{
+  margin-top:40px;padding:34px 38px;
+  border-left:2px solid var(--teal);
+  background:linear-gradient(90deg,rgba(15,76,92,.22),transparent 70%);
+  font-family:var(--serif);font-size:clamp(16px,2vw,20px);line-height:1.85;color:var(--ink-soft);
+}
+.quote b{color:#fff;font-weight:700}
+
+/* ---------------- 交付 ---------------- */
+.deliver{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.d-card{background:var(--bg);padding:24px 22px}
+.d-card .d-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.d-card h3{font-family:var(--serif);font-size:16.5px;font-weight:700}
+.d-card .d-ico{font-family:var(--mono);font-size:10px;color:var(--dim-2);letter-spacing:.1em}
+.d-card p{margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--dim);line-height:1.9}
+.deliver-note{margin-top:18px;font-size:12px;color:var(--dim-2);line-height:1.8}
+
+/* ---------------- 联系 ---------------- */
+.contact{
+  margin-top:96px;
+  border-top:1px solid var(--line-strong);
+  padding:64px 0 0;
+}
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.contact h2{
+  font-family:var(--serif);font-size:clamp(30px,4vw,46px);font-weight:900;line-height:1.25;
+}
+.contact h2 span{color:var(--teal)}
+.contact p.lead{margin-top:20px;font-size:14px;color:var(--ink-soft);line-height:1.85;max-width:32em}
+.contact-list{margin-top:32px;display:grid;gap:0;border-top:1px solid var(--line)}
+.c-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.c-row span:first-child{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim-2)}
+.c-row span:last-child{font-size:14px;color:var(--ink);word-break:break-all}
+.c-row a{border-bottom:1px solid rgba(69,199,184,.35);padding-bottom:1px;transition:color .18s}
+.c-row a:hover{color:var(--teal)}
+.contact-card{border:1px solid var(--line);background:var(--panel);padding:26px 24px}
+.contact-card .cc-title{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--dim-2)}
+.contact-card ul{list-style:none;margin-top:18px;display:grid;gap:13px}
+.contact-card li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:12.5px;line-height:1.75;color:var(--ink-soft)}
+.contact-card li i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--teal);padding-top:1px}
+
+.footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 42px}
+.footer-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.footer p{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim-2);line-height:1.9;max-width:52em}
+.footer .f-mark{font-family:var(--serif);font-size:13px;color:var(--dim);letter-spacing:.1em}
+
+/* ---------------- 滚动进度 / 回到顶部 ---------------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:40;background:linear-gradient(90deg,var(--teal-deep),var(--teal));box-shadow:0 0 10px rgba(69,199,184,.5)}
+.to-top{
+  position:fixed;right:22px;bottom:22px;z-index:30;width:42px;height:42px;
+  display:grid;place-items:center;border:1px solid var(--line-strong);background:rgba(11,18,22,.9);
+  color:var(--ink-soft);font-family:var(--mono);font-size:14px;cursor:pointer;
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:all .25s ease;
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{color:var(--teal);border-color:var(--teal)}
+
+/* ---------------- 移动端菜单 ---------------- */
+.nav-toggle{display:none;width:38px;height:38px;border:1px solid var(--line-strong);background:transparent;cursor:pointer;position:relative}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{position:absolute;left:10px;right:10px;height:1px;background:var(--ink);content:"";transition:transform .25s ease,opacity .2s}
+.nav-toggle span{top:50%}
+.nav-toggle span::before{left:0;right:0;top:-6px}
+.nav-toggle span::after{left:0;right:0;top:6px}
+.nav.open .nav-toggle span{background:transparent}
+.nav.open .nav-toggle span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .nav-toggle span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------------- 流程播放器（替代视频占位） ---------------- */
+.player{outline:none}
+.player-stage{
+  position:relative;aspect-ratio:16/9;overflow:hidden;background:#05080A;
+  border:1px solid var(--line-strong);
+}
+.player-stage .pf{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transform:scale(1.025);transition:opacity .7s ease,transform 6s ease-out;cursor:zoom-in;
+}
+.player-stage .pf.is-on{opacity:1;transform:scale(1)}
+.player-stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,8,10,.55) 0%,transparent 18%,transparent 62%,rgba(5,8,10,.88) 100%);
+}
+.ps-top{
+  position:absolute;top:18px;left:20px;right:20px;z-index:2;display:flex;justify-content:space-between;gap:12px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-soft);pointer-events:none;
+}
+.ps-top .rec{display:inline-flex;align-items:center;gap:8px}
+.ps-top .rec i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.4s infinite}
+.player.paused .ps-top .rec i{animation:none;background:var(--dim-2);box-shadow:none}
+@keyframes blink{50%{opacity:.25}}
+.ps-cap{position:absolute;left:24px;right:24px;bottom:20px;z-index:2;pointer-events:none}
+.ps-cap .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--teal)}
+.ps-cap h4{font-family:var(--serif);font-size:clamp(18px,2.3vw,26px);font-weight:700;margin-top:6px;letter-spacing:.03em}
+.ps-cap p{margin-top:6px;font-size:13px;color:var(--ink-soft);max-width:46em;line-height:1.7}
+.ps-nav{
+  position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;
+  border:1px solid var(--line-strong);background:rgba(7,11,14,.6);color:var(--ink);
+  font-family:var(--mono);font-size:16px;cursor:pointer;opacity:0;transition:opacity .2s,border-color .2s;
+}
+.ps-nav.prev{left:16px}.ps-nav.next{right:16px}
+.player-stage:hover .ps-nav,.ps-nav:focus-visible{opacity:1}
+.ps-nav:hover{border-color:var(--teal);color:var(--teal)}
+.player-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:14px}
+.pb-btn{
+  width:36px;height:36px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);
+  cursor:pointer;display:grid;place-items:center;font-size:11px;font-family:var(--mono);
+}
+.pb-btn:hover{border-color:var(--teal);color:var(--teal)}
+.pb-segs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px}
+.pb-seg{height:22px;background:none;border:0;cursor:pointer;padding:9px 0;position:relative}
+.pb-seg::before{content:"";display:block;height:3px;background:rgba(255,255,255,.1)}
+.pb-seg i{position:absolute;left:0;top:9px;height:3px;width:0;background:var(--teal)}
+.pb-seg.done i{width:100%}
+.pb-seg:hover::before{background:rgba(255,255,255,.22)}
+.pb-count{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em;min-width:52px;text-align:right}
+.pb-count b{color:var(--ink);font-weight:400}
+.video-chips button{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-soft);
+  border:1px solid var(--line);padding:5px 10px;background:transparent;cursor:pointer;transition:all .2s;
+}
+.video-chips button b{color:var(--teal);font-weight:400;margin-right:6px}
+.video-chips button:hover{border-color:var(--line-strong);color:#fff}
+.video-chips button.is-on{border-color:var(--teal);color:#fff;background:rgba(69,199,184,.08)}
+
+/* ---------------- 改前 / 改后 对照滑块 ---------------- */
+.compare{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line-strong);background:#000;user-select:none;touch-action:pan-y}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .cmp-after{clip-path:inset(0 0 0 var(--pos,50%))}
+.compare .cmp-line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:var(--teal);box-shadow:0 0 14px rgba(69,199,184,.7);pointer-events:none}
+.compare .cmp-knob{
+  position:absolute;top:50%;left:var(--pos,50%);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+  background:rgba(7,11,14,.85);border:1px solid var(--teal);display:grid;place-items:center;
+  font-family:var(--mono);font-size:12px;color:var(--teal);pointer-events:none;
+}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare .cmp-tag{
+  position:absolute;top:12px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  padding:4px 9px;background:rgba(7,11,14,.8);border:1px solid var(--line-strong);pointer-events:none;
+}
+.compare .cmp-tag.l{left:12px;color:var(--amber);border-color:rgba(227,154,92,.45)}
+.compare .cmp-tag.r{right:12px;color:var(--teal);border-color:rgba(69,199,184,.45)}
+
+/* ---------------- 灯箱 ---------------- */
+.zoomable{cursor:zoom-in}
+.lightbox{
+  position:fixed;inset:0;z-index:60;background:rgba(3,5,7,.94);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px 28px;
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:min(1600px,100%);max-height:calc(100vh - 140px);object-fit:contain;border:1px solid var(--line-strong);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-cap{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-soft);text-align:center;max-width:90vw}
+.lb-cap span{color:var(--dim-2);margin-left:12px}
+.lb-btn{
+  position:absolute;width:46px;height:46px;border:1px solid var(--line-strong);background:rgba(11,18,22,.8);
+  color:var(--ink);font-family:var(--mono);font-size:16px;cursor:pointer;
+}
+.lb-btn:hover{color:var(--teal);border-color:var(--teal)}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:16px;top:50%;margin-top:-23px}
+.lb-next{right:16px;top:50%;margin-top:-23px}
+
+/* 动效 */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .bar{transition:none}
+  .player-stage .pf{transition:none;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* 响应式 */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero-copy,.hero-media,.case-text,.case-media,.icard{min-width:0}
+  .hero-vertical{display:none}
+  .hero-media{max-width:720px}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metric:nth-child(3n){border-right:0}
+  .metric{border-bottom:1px solid var(--line)}
+  .case-body{grid-template-columns:1fr;gap:28px}
+  .case-media{position:static;order:0!important}
+  .case-body--rev .case-text{order:0}
+  .contact-grid{grid-template-columns:1fr;gap:36px}
+  .method-grid{grid-template-columns:1fr}
+  .deliver{grid-template-columns:repeat(2,1fr)}
+  .feature-body{grid-template-columns:1fr;gap:30px}
+  .interact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fstat{border-bottom:1px solid var(--line)}
+  .fstat:nth-child(2n){border-right:0}
+}
+@media (max-width:720px){
+  .wrap,.nav-inner{padding:0 20px}
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(7,11,14,.97);border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav.open .nav-links{max-height:360px}
+  .nav-links a{padding:15px 20px;font-size:14px;border-top:1px solid var(--line)}
+  .ps-cap p{display:none}
+  .ps-cap{left:16px;right:16px;bottom:14px}
+  .ps-top{top:12px;left:14px;right:14px}
+  .ps-top span:last-child{display:none}
+  .ps-nav{opacity:1;width:36px;height:36px;margin-top:-18px}
+  .ps-nav.prev{left:8px}.ps-nav.next{right:8px}
+  .player-bar{gap:10px}
+  .pb-segs{gap:3px}
+  .to-top{right:14px;bottom:14px}
+  .lb-prev,.lb-next{top:auto;bottom:16px;margin-top:0}
+  .brand-sub{display:none}
+  .hero{padding-top:48px}
+  .hero-meta{gap:18px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric{padding:20px 16px 22px}
+  .metric-val{font-size:22px}
+  .metric-val small{font-size:11px}
+  .metric-label{font-size:11.5px}
+  .metric-note{font-size:9.5px}
+  .metric:nth-child(3n){border-right:1px solid var(--line)}
+  .metric:nth-child(2n){border-right:0}
+  .case-head{grid-template-columns:44px minmax(0,1fr);gap:14px}
+  .case-tags{grid-column:2;flex-direction:row;align-items:flex-start;flex-wrap:wrap;padding-top:2px}
+  .case-body{gap:22px}
+  .spec-row{grid-template-columns:54px minmax(0,1fr);gap:12px}
+  .nums{grid-template-columns:1fr}
+  .skill{grid-template-columns:1fr;gap:10px;padding:20px}
+  .sec-head{grid-template-columns:1fr;gap:12px;align-items:start}
+  .sec-aside{text-align:left}
+  .deliver{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:98px minmax(0,1fr) 58px;gap:8px}
+  .feature-head h2{font-size:clamp(30px,9vw,38px)}
+  .vs-play{width:58px;height:58px}
+  .vs-play span{border-top-width:8px;border-bottom-width:8px;border-left-width:12px}
+  .vs-foot span:last-child{display:none}
+  .video-slot::after{inset:10px}
+  .vs-top,.vs-foot{left:16px;right:16px}
+  .vs-top{top:16px}
+  .vs-foot{bottom:16px}
+  .feature-stats{grid-template-columns:1fr}
+  .fstat{border-right:0}
+  .interact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-meta{gap:16px}
+  .hero-lead{max-width:100%}
+  .case-media .stack{gap:10px}
+  .quote{padding:26px 22px}
+  .contact{margin-top:72px;padding-top:48px}
+  .footer{margin-top:56px}
+  .hero h1 em{letter-spacing:.28em}
+}
+@media print{
+  body{background:#fff;color:#111}
+  body::before,.nav,.hero-actions,.footer,.progress,.to-top,.lightbox,.player-bar,.ps-nav{display:none}
+  .video-wrap{display:none}
+  .reveal{opacity:1;transform:none}
+  .case-media{position:static}
+}
+</style>
+</head>
+<body id="top">
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= 导航 ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">HJ</span>
+      <span class="brand-text">
+        <span class="brand-name">黄健</span>
+        <span class="brand-sub">Technical Artist · Portfolio</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="页面导航">
+      <a href="#feature">主案例</a>
+      <a href="#cases">支撑案例</a>
+      <a href="#skills">能力</a>
+      <a href="#method">方法</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= 首屏 ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span class="kicker">2027 届 · 数字媒体技术 · 技术美术</span>
+        </div>
+        <h1>黄健<em>HUANG JIAN / TECHNICAL ARTIST</em></h1>
+        <div class="hero-role">
+          <span>渲染向</span><span class="sep">/</span><span>工具向</span><span class="sep">/</span><span>UE5 客户端</span>
+        </div>
+        <p class="hero-lead">
+          毕业设计主案例：基于 UE5 的大学宿舍火灾灭火实训虚拟仿真系统——<b><span class="num">62,945</span> 行 C++</b>
+          （195 项测试 0 失败）、6 条训练情景、64 路分轨语音音效，把「分步高亮语音教程—报警—断电—双手取瓶—三态判灭与灼烧—湿毛巾与低姿撤离（减烟 89%）—10 项语音复盘」做成可反复运行、可实时调参的闭环交互体验。
+          另有 Blender → UE5 程序化管线（1,897 对象收敛为 <b>774 Actor</b>、UV1 重叠 <b>0.0%</b>）与纯 C++ UMG 界面体系重构作为支撑案例。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#feature">观看训练流程 <span class="mono">↓</span></a>
+          <a class="btn btn-ghost" href="#contact">联系方式</a>
+        </div>
+        <div class="hero-meta">
+          <div><span>Base</span><span>广西南宁 · 可实习</span></div>
+          <div><span>Graduate</span><span>2027.07</span></div>
+          <div><span>Focus</span><span>消防实训系统 / 程序化管线 / Lightmap UV</span></div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-plate-wrap reveal">
+          <figure class="plate">
+            <video class="hero-video" controls playsinline preload="metadata" poster="assets/scene-fire-clean.jpg">
+              <source src="assets/hero-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>实机演练录屏 · 交互全流程演示</b><span>UE 5.4 实机 · 3′43″ · 含语音音效</span></figcaption>
+          </figure>
+        </div>
+        <div class="hero-vertical">REALTIME / BLUEPRINT / DATA</div>
+      </div>
+    </div>
+
+    <!-- 指标条 -->
+    <div class="metrics reveal">
+      <div class="metric">
+        <div class="metric-val"><span data-count="62945">62,945</span><small>行</small></div>
+        <div class="metric-label">核心 C++ 代码量</div>
+        <div class="metric-note">124 核心文件 / 49,397 行内核</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val"><span data-count="195">195</span><small>项</small></div>
+        <div class="metric-label">自动化测试 · 0 失败</div>
+        <div class="metric-note">39 测试文件 / 31 套件 / 13,548 行</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">1,897 → 774</div>
+        <div class="metric-label">Blender 对象 → UE Actor</div>
+        <div class="metric-note">13 合并网格 / 685 引用零缺失</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">0.0<small>%</small></div>
+        <div class="metric-label">Lightmap UV1 重叠</div>
+        <div class="metric-note">xatlas 重打包 · 警告 13 → 0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val"><span data-count="5.12" data-dec="2">5.12</span><small>ms</small></div>
+        <div class="metric-label">720p 原生均帧</div>
+        <div class="metric-note">60 FPS 预算内 · 40,204 步 0 差异</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 主案例 ================= -->
+<main>
+<section class="section feature" id="feature">
+  <div class="wrap">
+    <div class="feature-head reveal">
+      <span class="kicker">毕业设计 · 主案例 / Graduation Project</span>
+      <h2>宿舍火灾灭火<br><span>实训仿真系统</span></h2>
+      <p>
+        把宿舍消防训练做成一套可反复运行、可自动评分、可量化验收的 UE5 交互仿真系统。从新手分步高亮语音教程、3D 空间距离指引、拉响警报、切断电源、双手取瓶、三态判灭与火险灼烧，
+        到湿毛巾捂口鼻 + 低姿弯腰撤离（总减烟 89%）、空气墙防呆、1-DOF 弹簧推门与 10 项语音逐条复盘，全程由 C++ 内核驱动；界面只渲染状态、不读世界。
+      </p>
+      <div class="feature-meta">
+        <span>DormCampus</span><span>UE 5.4</span><span>独立全栈</span><span>2026.09 – 至今</span>
+      </div>
+    </div>
+
+    <div class="video-wrap reveal">
+      <!-- 演示视频接入：把 demo.mp4 放进 assets/，用下面这段替换整个 .player 容器（连同下方 .video-chips）
+      <video class="video-slot" controls preload="metadata" poster="assets/scene-fire-clean.jpg">
+        <source src="assets/demo.mp4" type="video/mp4">
+      </video>
+      -->
+      <div class="player" id="player" tabindex="0" aria-roledescription="轮播" aria-label="训练流程实拍：左右方向键切换，空格暂停">
+        <div class="player-stage">
+          <img class="pf is-on" src="assets/flow-01-menu.jpg" width="1600" height="900" alt="新版主菜单" data-k="SHELL / 01" data-t="主菜单 · 新手教程门控与系统设置" data-d="首次进系统需先完成分步高亮交互教程才解锁「情景选择」；新增「系统设置」入口与键帽导览条。">
+          <img class="pf" src="assets/flow-02-select.jpg" loading="lazy" width="1600" height="900" alt="情景选择" data-k="SHELL / 02" data-t="情景选择" data-d="6 条训练情景行按钮 + 难度徽章；限时、火源耐受与提示等级由情景配置驱动，教师可用 JSON 覆盖。">
+          <img class="pf" src="assets/flow-03-briefing.jpg" loading="lazy" width="1600" height="900" alt="训练前简报" data-k="SHELL / 03" data-t="训练前简报" data-d="目标 / 器材 / 必做步骤 / 安全提示 2×2 分区，计时从「开始训练」才启动。">
+          <img class="pf" src="assets/flow-04-tutorial.jpg" loading="lazy" width="1600" height="900" alt="分步交互与3D空间指引" data-k="PHASE / 教程与指引" data-t="3D 空间指引与火源耐受 HUD" data-d="屏幕投影 3D 距离方向标（2.8 m）+ 11 步女声语音播报；右下展示火源耐受（2.0 m 警戒 / 1.5 m 灼烧），右侧面板支持快捷键折叠。">
+          <img class="pf" src="assets/flow-05-blackout.jpg" loading="lazy" width="1600" height="900" alt="断电暗场与可折叠HUD" data-k="PHASE / 断电与疏散引导" data-t="配电断电暗场与可折叠 HUD" data-d="切断强电后全区照明熄灭、应急标识点亮；1 / 2 键随时折叠右侧疏散引导与防护状态栏，地面绿色导引带同步激活。">
+          <img class="pf" src="assets/flow-06-response.jpg" loading="lazy" width="1600" height="900" alt="双手干粉喷射灭火" data-k="PHASE / 处置态" data-t="第一人称双手干粉喷射灭火" data-d="左手握喷管、右手压提把的双手骨骼绑定位姿；5 射线束覆盖检测 + 2.5 s 复燃曲线在后台判灭，火灭自动落瓶。">
+          <img class="pf" src="assets/flow-07-wettowel.jpg" loading="lazy" width="1600" height="900" alt="湿毛巾持握与持物互斥" data-k="PHASE / 湿毛巾交互" data-t="湿毛巾持握与持物互斥切换" data-d="仅撤离阶段可在洗手盆按 E 拾取浸湿；与灭火器严格互斥，左下 HUD 提示「按 G 放下后可拿灭火器」，防止单手双持穿帮。">
+          <img class="pf" src="assets/flow-08-lowposture.jpg" loading="lazy" width="1600" height="900" alt="湿毛巾捂鼻与低姿弯腰联动" data-k="PHASE / 双重防烟撤离" data-t="湿毛巾捂口鼻 + 低姿弯腰撤离（减烟 89%）" data-d="按 F 捂口鼻自动联动 C/Ctrl 低姿弯腰（相机下沉 −52 cm、0.72× 移速），防烟叠加有效吸入仅 0.11×；未持湿巾触发空气墙防出门拦截。">
+          <img class="pf" src="assets/flow-09-settings.jpg" loading="lazy" width="1600" height="900" alt="五轨实时系统设置面板" data-k="OVERLAY / 系统设置" data-t="纯 C++ 五轨音量与操控设置面板" data-d="独立调节主音量 / 环境交互 / 警报提示 / 语音引导 / 界面音效 5 轨音量（64 路音频），以及画面亮度与鼠标灵敏度，实时持久化保存。">
+          <img class="pf" src="assets/flow-10-pause.jpg" loading="lazy" width="1600" height="900" alt="暂停菜单" data-k="OVERLAY / 暂停" data-t="暂停菜单" data-d="与外壳同一 Card 骨架；页面路由独占输入模式与屏蔽栈，暂停期间也可随时打开系统设置。">
+          <img class="pf" src="assets/flow-11-end.jpg" loading="lazy" width="1600" height="900" alt="十项过程性评价与语音复盘结算" data-k="OVERLAY / 十项结算" data-t="十项分段锁分与低分项语音复盘" data-d="新增湿毛巾、低姿撤离共 10 项×10 分（火灭锁前 8 项、撤离采样后 2 项）；底栏同步播放演练结束语音并逐条高亮低分项点评。">
+          <div class="ps-top"><span class="rec"><i></i>PIE 实机 · 交互全流程</span><span>1920×1080 · UE 5.4 PIE</span></div>
+          <div class="ps-cap" aria-live="polite"><div class="k" id="psK">SHELL / 01</div><h4 id="psT">主菜单 · 新手教程门控与系统设置</h4><p id="psD">首次进系统需先完成分步高亮交互教程才解锁「情景选择」；新增「系统设置」入口与键帽导览条。</p></div>
+          <button class="ps-nav prev" type="button" aria-label="上一帧">←</button>
+          <button class="ps-nav next" type="button" aria-label="下一帧">→</button>
+        </div>
+        <div class="player-bar">
+          <button class="pb-btn" id="pbPlay" type="button" aria-label="暂停">❚❚</button>
+          <div class="pb-segs" id="pbSegs"></div>
+          <span class="pb-count"><b id="pbNow">01</b> / <span id="pbTotal">11</span></span>
+        </div>
+      </div>
+      <div class="video-chips" id="chips">
+        <button type="button" data-go="0"><b>01</b>外壳与教程</button>
+        <button type="button" data-go="3"><b>02</b>3D 指引与断电</button>
+        <button type="button" data-go="5"><b>03</b>双手灭火</button>
+        <button type="button" data-go="6"><b>04</b>湿巾低姿撤离</button>
+        <button type="button" data-go="8"><b>05</b>设置与十项复盘</button>
+      </div>
+    </div>
+
+    <div class="feature-stats reveal">
+      <div class="fstat">
+        <b>62,945</b>
+        <span>行 C++ · 124 核心文件<br>49,397 行仿真内核</span>
+      </div>
+      <div class="fstat">
+        <b>195 项</b>
+        <span>自动化测试 · 0 失败<br>31 套件 / 13,548 行</span>
+      </div>
+      <div class="fstat">
+        <b>10 项 · 64 路</b>
+        <span>分段锁分与分轨语音<br>5 轨设置 · 6 条情景可配</span>
+      </div>
+      <div class="fstat">
+        <b>89% 减烟 · 5.12 ms</b>
+        <span>湿毛巾 + 低姿弯腰联动<br>720p 均帧 · p95 10.90 ms</span>
+      </div>
+    </div>
+
+    <div class="interact-head reveal">
+      <h3>核心交互系统矩阵</h3>
+      <span>6 Interactive Modules · C++ Driven · Verified in PIE &amp; Automation</span>
+    </div>
+    <div class="interact-grid reveal">
+      <article class="icard">
+        <div class="icard-top"><span class="icard-id">I / 01</span><span class="icard-mod">DormTutorialGuide · VoicePrompt</span></div>
+        <h4>新手分步交互教程与 3D 空间指引</h4>
+        <p>首次进入锁定「情景选择」，引导玩家走通 <b>报警→断电→灭火→湿毛巾→低姿→撤离</b> 后解锁；屏幕实时投影 3D 距离方向标与设备交互提示，配合 <b>11 步女声播报</b>（标准 / 1.5× 语速，7 s 无操作自动提醒）。</p>
+        <div class="icard-chips"><span>3D 距离标</span><span>11 步女声</span><span>通关解锁情景</span></div>
+      </article>
+
+      <article class="icard">
+        <div class="icard-top"><span class="icard-id">I / 02</span><span class="icard-mod">FPArms · CarryConflict · PickupRange</span></div>
+        <h4>双手骨骼持握、互斥切换与视线拾取</h4>
+        <p>第一人称双手骨骼支撑徒手、双手握持灭火器喷射及持握/捂鼻湿毛巾；灭火器与湿毛巾严格互斥（<b>G 键</b>放下切换），火灭自动落瓶；拾取收紧并校验水平/竖直距离、相机视线锥角与墙体遮挡，消除隔墙误触。</p>
+        <div class="icard-chips"><span>G 键互斥切换</span><span>火灭自动落瓶</span><span>视线锥角校验</span></div>
+      </article>
+
+      <article class="icard">
+        <div class="icard-top"><span class="icard-id">I / 03</span><span class="icard-mod">WetTowel · LowPosture · SmokeCough</span></div>
+        <h4>湿毛巾防烟、低姿弯腰联动与呛咳震屏</h4>
+        <p>仅撤离阶段激活洗手盆高亮，<b>E 拾取浸湿、F 捂口鼻</b>自动联动 <b>C / Ctrl 低姿弯腰</b>（相机平滑下沉 <b>−52 cm</b>、0.72× 移速）；呼吸采样降至 0.55× 与 80% 过滤叠加实现<b>总减烟 89%</b>，浓烟触发 4 档呛咳音效与镜头晃动。</p>
+        <div class="icard-chips"><span>F/C 双向联动</span><span>总减烟 89%</span><span>4 档呛咳晃动</span></div>
+      </article>
+
+      <article class="icard">
+        <div class="icard-top"><span class="icard-id">I / 04</span><span class="icard-mod">WetTowelAirWall · DoorPhysics</span></div>
+        <h4>未持湿巾防出门空气墙与 1-DOF 物理推门</h4>
+        <p>撤离态未携带湿毛巾时，201 户门（单向防出不防进）与出口防火门触发 <code>ECC_Pawn</code> 空气墙拦截并播报警示，拿起湿毛巾立即放行；全楼门配备 <b>1-DOF 旋转弹簧阻尼</b>物理模型，靠近按推速与杠杆臂双向推开并延时回弹。</p>
+        <div class="icard-chips"><span>单向防出门</span><span>1-DOF 95°</span><span>0.65 s 回弹</span></div>
+      </article>
+
+      <article class="icard">
+        <div class="icard-top"><span class="icard-id">I / 05</span><span class="icard-mod">FireHazard · TrainingHudWidget</span></div>
+        <h4>火源近距灼烧分级与可折叠训练 HUD</h4>
+        <p>火源周围 <b>2.0 m</b> 触发热浪预警红晕、<b>1.5 m</b> 内判定灼烧，按情景分三档耐受规则（教程零伤害 / 标准 3 次 / 挑战一命通关）；右侧「疏散引导」与「防护状态」面板支持 <b>1 / 2 键</b>随时折叠，减少视野遮挡。</p>
+        <div class="icard-chips"><span>2.0m 警戒 / 1.5m 灼烧</span><span>三档耐受</span><span>侧栏可折叠</span></div>
+      </article>
+
+      <article class="icard">
+        <div class="icard-top"><span class="icard-id">I / 06</span><span class="icard-mod">EvacScoring · EndScreenVoice · Settings</span></div>
+        <h4>十项分段锁分语音复盘与五轨实时设置</h4>
+        <p>评分扩展为 <b>10 项×10 分</b>（火灭锁定前序与灭火 8 项，撤离持续采样湿毛巾与低姿 2 项），结束页播报成绩并逐条高亮低分项语音点评；纯 C++ 设置面板支持 <b>5 轨独立音量</b>（64 路音频）、亮度与鼠标灵敏度实时保存。</p>
+        <div class="icard-chips"><span>10 项分段锁分</span><span>低分语音点评</span><span>5 轨实时保存</span></div>
+      </article>
+    </div>
+
+    <div class="feature-body">
+      <div class="case-text">
+        <dl class="spec">
+          <div class="spec-row"><dt>问题</dt><dd>灭火训练没法在真宿舍里反复练；传统演示既缺真实的操作约束（火险距离、浓烟呛咳、防烟护具与低姿），也缺少可复现的过程性评价。</dd></div>
+          <div class="spec-row"><dt>约束</dt><dd>单人在学期内完成；全部模拟、音频与 UI 均使用引擎原生 C++ 能力，不引入第三方物理或 UI 插件；成绩与交互状态必须能被自动化测试断言。</dd></div>
+          <div class="spec-row"><dt>方案</dt><dd>C++ 内核驱动全交互闭环：5 射线束三态判灭与 2.5 s 复燃、16 单元环形热通量火蔓延；<b>双手骨骼持物互斥</b>、<b>湿毛巾 + 低姿联动防烟（减烟 89%）</b>、单向空气墙、1-DOF 弹簧推门、火险灼烧分级与 64 路分轨语音；<b>纯数据状态层 + 7 页纯 C++ UMG</b>（含 5 轨设置面板与 10 项语音复盘）。</dd></div>
+          <div class="spec-row"><dt>结果</dt><dd><span class="n">62,945</span> 行 C++（124 核心文件 / 49,397 行）；<span class="n">13,548</span> 行测试 / 39 文件 / 31 套件 / <span class="n">195</span> 项 0 失败；48 工况 × 2 重复共 <span class="n">40,204</span> 步 A/A 对比 <span class="n">0</span> 差异；CsvProfile 720p 均帧 <span class="n">5.12 ms</span>，3 火源 p95 <span class="n">10.90 ms</span> 稳守 60 FPS。</dd></div>
+          <div class="spec-row"><dt>剖析</dt><dd>定位「断电 226 ms」为假卡顿（并非渲染）；24 盏应急灯把 DrawCall 从 <b>720</b> 推到 <b>5,670</b> —— 这是结构代价，不是参数问题。</dd></div>
+          <div class="spec-row spec-row--review"><dt>复盘</dt><dd>仍是单机实训原型，尚未接教师端与多人协同；火蔓延是 16 单元环形近似，离 CFD 还有距离。下一步优先把「画质 + 性能」验收接到 CI 式流程里。</dd></div>
+        </dl>
+      </div>
+      <div class="case-media">
+        <div class="stack">
+          <figure class="plate">
+            <img class="zoomable" src="assets/flow-08-lowposture.jpg" loading="lazy" alt="湿毛巾捂住口鼻与低姿弯腰撤离双重防烟实机画面" width="1600" height="900">
+            <figcaption><b>双重防烟 · 湿毛巾捂鼻 + 低姿弯腰撤离</b><span>相机下沉 −52 cm · 减烟 89%</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <img class="zoomable" src="assets/flow-09-settings.jpg" loading="lazy" alt="纯 C++ 五轨独立音量与操控实时设置面板" width="1600" height="900">
+            <figcaption><b>系统设置 · 5 轨音量 / 亮度 / 灵敏度</b><span>64 路分轨音频 · 实时持久化</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <img class="zoomable" src="assets/scene-exterior.jpg" loading="lazy" alt="UE5 六层宿舍楼场景外景：程序化建模后导入的 DormScene" width="1600" height="900">
+            <figcaption><b>DormScene · 六层 36 户宿舍楼</b><span>UE 5.4 实机 · 774 Actor</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 支撑案例 ================= -->
+<section class="section" id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>支撑案例<small>Supporting Cases / 管线 · 渲染 · 验收</small></h2>
+      <p class="sec-aside">主案例之外的五项支撑证据：程序化建模、Lightmap UV、12 机位验收、界面体系重构，以及一个在研的 Shader 位。</p>
+    </div>
+
+    <!-- ===== 案例 01 ===== -->
+    <article class="case" id="case-01">
+      <div class="case-head">
+        <div class="case-no">CASE<b>01</b></div>
+        <div class="case-title">
+          <h3>六层宿舍楼程序化建模管线</h3>
+          <p class="case-sub">dormbuild · Blender Python → UE5 / 工具向</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag">工具 / Pipeline</span>
+          <span class="tag">2026.09 – 11</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-media">
+          <div class="funnel">
+            <div class="funnel-head"><span>资产收敛</span><span>Blender → UE5</span></div>
+            <div class="funnel-step"><span class="f-label">Blender 场景对象</span><span class="f-val">1,897</span></div>
+            <div class="funnel-step"><span class="f-label">→ 静态网格合并</span><span class="f-val">13<small>个 SM_Dorm_*</small></span></div>
+            <div class="funnel-step"><span class="f-label">→ 关卡 Actor</span><span class="f-val">774</span></div>
+            <div class="funnel-step is-out"><span class="f-label">网格引用校验</span><span class="f-val">685<small>处 · 0 缺失</small></span></div>
+            <div class="funnel-step is-out"><span class="f-label">孤儿资产</span><span class="f-val">0</span></div>
+          </div>
+          <p class="caption">尺寸真源 spec.py → 构件库 kit.py → 每包独立 builder → bpy.data.libraries.load() 合并。改层高 = 改一个函数。</p>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>6 层 36 户 144 床的建筑，手工建模不可能在学期内完成；任何一次规格变更（层高、户数、洞口位置）都要全盘返工。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>校内机器性能有限；三人并行建包，必须共享同一套尺寸体系，且彼此不能覆盖对方的文件。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd><b>spec.py</b> 作为唯一尺寸真源，FFL 标高、房间净空、洞口位置全部由函数导出；<b>kit.py</b> 作为参数化构件库（带洞墙板、窗、门、栏杆、任意方向梁、折线管）；每包一个 builder，各自产出 <span class="n">.blend</span> 后统一合并。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>一键生成 <span class="n">1,897</span> 对象 / 44.1 万面 / 143 材质；导入 UE 后收敛为 <span class="n">774</span> Actor、<span class="n">13</span> 个合并网格、<span class="n">104</span> 个材质资产；自写校验脚本确认 <span class="n">685</span> 处 <span class="n">/Game/</span> 引用零缺失、0 孤儿资产。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>参数目前仍是脚本里的常量，还算不上「工具」。下一步做成带参数面板的 Blender 插件与 UE Editor Utility Widget，判据是一个没看过代码的人能在 10 分钟内用起来。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== 案例 02 ===== -->
+    <article class="case" id="case-02">
+      <div class="case-head">
+        <div class="case-no">CASE<b>02</b></div>
+        <div class="case-title">
+          <h3>Lightmap UV1 自动化修复</h3>
+          <p class="case-sub">patch-builder → xatlas → 自研栅格检测 / 渲染向</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag tag--core">核心案例</span>
+          <span class="tag">2026.10 – 11</span>
+        </div>
+      </div>
+      <div class="case-body case-body--rev">
+        <div class="case-media">
+          <div class="chart">
+            <div class="chart-title"><span>CHART OVERLAP / 重叠率</span><span>512² 栅格化实测</span></div>
+            <div class="bar-row">
+              <span class="bar-label">patch-builder 60</span>
+              <div class="bar-track"><div class="bar is-warn" data-w="88"></div></div>
+              <span class="bar-val">18.8%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">patch-builder 400</span>
+              <div class="bar-track"><div class="bar is-amber" data-w="15"></div></div>
+              <span class="bar-val">3.2%</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">xatlas 重打包</span>
+              <div class="bar-track"><div class="bar is-zero" data-w="2"></div></div>
+              <span class="bar-val">0.0%</span>
+            </div>
+            <p class="caption" style="margin-top:16px">内置方案加到 400 个 patch 仍残留 3.2% 重叠：在这类大尺度建筑网格上不可用。判据必须是可复现的数字，不能靠肉眼。</p>
+          </div>
+          <div class="nums" style="margin-top:22px">
+            <div><b>13 → 0</b><span>LightingResults 警告</span></div>
+            <div><b>3 → 0</b><span>UV 包装警告</span></div>
+            <div><b>680/680</b><span>Lightmass mappings</span></div>
+          </div>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>13 个大网格的 LOD0 UV1 相互重叠 → UE 光照结果面板 13 条警告 → 烘焙出现盒式投影与过曝。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>几何已验收，不能重做模型；不能关 Lightmass（答辩要出图）；13 个大网格手工展 UV1 不现实。</dd></div>
+            <div class="spec-row spec-row--trial"><dt>试错</dt><dd>先用 UE 内置 patch-builder 自动展 UV1：<b>60 个 patch 仍有 18.8% 重叠</b>，加到 <b>400 个 patch</b> 才降到 <b>3.2%</b>，仍不达标 → 内置方案对这类网格不可用。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd>引入 <b>xatlas</b> 重打包 13 个大网格 UV1；自写 <b>512×512 栅格化重叠检测器</b>，让「是否重叠」有可复现判据；顺带补 63 个消防道具的 UV1，把 16 个 <span class="n">/Engine/BasicShapes/Cube</span> 换成自带打包 UV1 的 <span class="n">SM_Dorm_CubeLM</span>。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>重叠率 <b>18.8% → 0.0%</b>，<span class="n">oor_tris</span> 全 0，光照警告 <b>13 → 0</b>；CPU Lightmass <b>680/680</b> mappings、<b>12:08</b> 烘焙通过。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>UV 修好后理论上可把点光从 MOVABLE 改 STATIC 重烘，但这条路径<b>尚未实测</b>，工作区记录里明确标着「勿当作已可用」。把边界写清楚，比假装做完更可靠。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== 案例 03 ===== -->
+    <article class="case" id="case-03">
+      <div class="case-head">
+        <div class="case-no">CASE<b>03</b></div>
+        <div class="case-title">
+          <h3>12 机位自动化画面验收</h3>
+          <p class="case-sub">固定机位 + 直方图判据 / 渲染向 · 工程化</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag">自动化验收</span>
+          <span class="tag">2026.10 – 11</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-media">
+          <figure class="plate">
+            <img class="zoomable" src="assets/accept-sheet.jpg" loading="lazy" alt="12 机位固定相机自动渲染验收拼图，含室内走廊、外景与宿舍房间" width="1425" height="1156">
+            <figcaption><b>12 机位验收拼图</b><span>1280×720 · 每轮全量重渲</span></figcaption>
+          </figure>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>每改一版光都要人眼看 12 张图，「看起来还行」既不可复现，也不可比较，更无法交接。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>验收结果必须能写进交接文档；不能依赖显示器与观察者的主观判断；每轮成本要压到可承受。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd>12 个固定机位相机 + 自动渲染 + 直方图统计，把主观判断拆成三条判据：过曝（亮度 &gt;250 占比 <span class="n">≤0.12%</span>）、死黑（&lt;8 占比 <span class="n">≤3.41%</span>）、色偏（b−r 通道差，按该层有无点光分层看）。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>「这版好像偏蓝」变成「4F/5F 的 b−r <span class="n">= 48–49</span>，1F/2F <span class="n">= 23–33</span>，差异来自点光分布」；每轮产出 12 张图 + 统计 JSON，可逐版对比。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>目前只验「画质」，还没验「性能」。下一步在同一套机位上加跑 <span class="n">stat gpu</span> / <span class="n">ProfileGPU</span>，升级成画质 + 性能双验收——这才是 TA 岗位的真实职责。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== 案例 04 ===== -->
+    <article class="case" id="case-04">
+      <div class="case-head">
+        <div class="case-no">CASE<b>04</b></div>
+        <div class="case-title">
+          <h3>纯 C++ UMG 界面体系重构</h3>
+          <p class="case-sub">设计令牌 v2 → 组件库 → 页面路由 / 工具向 · 工程化</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag">UI 体系</span>
+          <span class="tag">2026.11 – 12</span>
+        </div>
+      </div>
+      <div class="case-body case-body--rev">
+        <div class="case-media">
+          <div class="compare" id="compare" style="--pos:50%">
+            <img src="assets/ui-before-end.jpg" loading="lazy" alt="改前：结束页为纯文本列表，背后仍透出训练 HUD" width="1600" height="900">
+            <img class="cmp-after" src="assets/flow-11-end.jpg" loading="lazy" alt="改后：10 项 StatBar、等级徽章、扣分明细与语音逐条复盘条，训练 HUD 已折叠" width="1600" height="900">
+            <span class="cmp-tag l">R58 改前</span><span class="cmp-tag r">R64 改后（10 项 + 语音复盘）</span>
+            <div class="cmp-line"></div><div class="cmp-knob">⇆</div>
+            <input type="range" min="0" max="100" value="50" aria-label="拖动对比改前与改后的结束页">
+          </div>
+          <p class="caption">拖动滑块对比结束页：改前是纯文本列表且遮罩背后透出 HUD；改后升级为 10 项分项得分条（新增湿毛巾、低姿撤离）+ 低分项语音复盘高亮条，训练 HUD 整层折叠。</p>
+          <div class="chart" style="margin-top:18px">
+            <div class="chart-title"><span>R59 → R60 / 源码实测</span><span>改后 ÷ 改前</span></div>
+            <div class="bar-row">
+              <span class="bar-label">外壳 Widget 行数</span>
+              <div class="bar-track"><div class="bar" data-w="24.8"></div></div>
+              <span class="bar-val">1,599→397</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">布局魔法数</span>
+              <div class="bar-track"><div class="bar" data-w="48.8"></div></div>
+              <span class="bar-val">904→441</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">Canvas HUD 行数</span>
+              <div class="bar-track"><div class="bar" data-w="1.9"></div></div>
+              <span class="bar-val">425→8</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">非主题裸色值</span>
+              <div class="bar-track"><div class="bar is-zero" data-w="2"></div></div>
+              <span class="bar-val">32→0</span>
+            </div>
+          </div>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>一份界面评估报告列出 <b>18 条问题</b>：调试串漏到正式 HUD、「下一步」同屏重复 4 次、结束页背后透出 HUD、三套按钮风格并存；外壳一个文件 1,599 行塞了 5 页。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>不用 WBP 蓝图，界面必须可被自动化测试断言；1080p / 900p / 720p 三档分辨率都不能折行、不能亚像素发虚；重构期间训练判定一行不动。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd><b>设计令牌 v2</b>（Color / Type / Space 三套，59 个导出函数）作为单一真源 → <b>6 类复用组件</b>（Card / Button / KeyHint / StatBar / Badge / Section）→ <b>页面路由</b>独占顶层 Widget 生命周期、输入模式与屏蔽栈；并在二期之上继续扩展 <b>5 轨系统设置面板</b>、<b>可折叠右侧状态 HUD</b>、<b>3D 空间指引标</b>与 <b>10 项语音复盘条</b>。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>18 / 18 条评估问题全部关闭；全量自动化扩至 <span class="n">195</span> 项（31 套件）0 失败；退役 Canvas 绘制路径（<span class="n">425 → 8</span> 行）；DPI 曲线驱动三档分辨率，三档 × 9 视图共 <span class="n">27</span> 张基线归档。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>训练 HUD 仍是单类 1,257 行，只完成了令牌迁移，没按模块拆分；布局魔法数还剩 441 个。下一步拆成五项常驻各自独立的 Widget。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== 案例 05 ===== -->
+    <article class="case" id="case-05">
+      <div class="case-head">
+        <div class="case-no">CASE<b>05</b></div>
+        <div class="case-title">
+          <h3>Shader 实验：Dissolve 与 Triplanar</h3>
+          <p class="case-sub">材质节点 → 等价 HLSL → 代价评估 / 渲染向</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag tag--prog">在研 · 未成稿</span>
+          <span class="tag">2026.12 –</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-media">
+          <div class="wip">
+            <div class="wip-head"><span class="dot" style="background:var(--red);box-shadow:0 0 12px rgba(217,106,82,.6)"></span>IN PROGRESS</div>
+            <div class="wip-list">
+              <div class="wip-item">
+                <span class="wip-k">D-01</span>
+                <p><b>Dissolve + 边缘发光</b>：噪声采样 → <span class="mono">step</span> 阈值 → <span class="mono">clip</span> 丢弃 → Fresnel 边缘。要讲清 alpha test 与半透明排序的取舍。</p>
+              </div>
+              <div class="wip-item">
+                <span class="wip-k">D-02</span>
+                <p><b>Triplanar 三平面映射</b>：解决程序化建筑未展 UV 的贴图拉伸，说清三轴混合权重与三倍采样的代价。</p>
+              </div>
+              <div class="wip-item">
+                <span class="wip-k">OUT</span>
+                <p>每个交付：节点截图 + 等价 HLSL 片段 + 指令数 + 移动端可用性判断。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>为什么单列</dt><dd>渲染向 TA 的第一道筛子就是 Shader。前面的案例证明我会「解决问题」，但还不能证明我会「写着色器」，所以把它单独挂出来，不混进已完成的案例里充数。</dd></div>
+            <div class="spec-row"><dt>当前状态</dt><dd>进行中。到本文更新时（2026.12）尚无成稿，因此这里只写计划与判据，不放效果图。</dd></div>
+            <div class="spec-row spec-row--review"><dt>验收标准</dt><dd>能对着一个 shader 讲清「解决什么问题、代价是什么、什么情况下不该用」；只会连线说不出代价的，一律算没做完。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 能力 ================= -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>能力结构<small>Capability / 渲染为主，工具为证</small></h2>
+      <p class="sec-aside">不做平均用力：渲染向是主线（UV、光照、验收），工具向是差异化证据（Blender Python、资产校验、自动化脚本）。</p>
+    </div>
+    <div class="skills reveal">
+      <div class="skill">
+        <h3>引擎与交互<span>Engine &amp; Interaction</span></h3>
+        <p>UE 5.4：<em>C++</em> / 纯 C++ UMG（设计令牌 + 组件库 + 页面路由 + 5 轨设置面板）/ Subsystem / Enhanced Input / Niagara / 第一人称双手骨骼状态机 / 64 路分轨语音音效 / 1-DOF 物理推门 / 自动化测试框架；6 万行级代码架构与状态层—表现层解耦实践。</p>
+      </div>
+      <div class="skill">
+        <h3>三维与渲染<span>3D &amp; Rendering</span></h3>
+        <p>Blender Python 无头批量建模（<em>bpy</em> / Cycles / EEVEE）、<em>xatlas</em> Lightmap UV1 重打包、Lightmass 烘焙与光照诊断、体积雾能见度建模；可流畅阅读 UE5 C++ / Shader 源码。</p>
+      </div>
+      <div class="skill">
+        <h3>性能与工具<span>Profiling &amp; Tools</span></h3>
+        <p><em>CsvProfile</em> / stat gpu / stat unit 性能剖析、DrawCall 与 PSO 排查、Python 自动化脚本（资产审计 / 栅格检测 / PDF 排版）、PowerShell、Git、UAT Cook 打包。</p>
+      </div>
+      <div class="skill">
+        <h3>媒体与设计<span>Media &amp; Design</span></h3>
+        <p>Premiere Pro / 剪映（剪辑、字幕、调色）、After Effects 合成、<em>HTML/CSS + FFmpeg</em> 程序化成片；Photoshop / Figma（UI 与版式）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 方法 ================= -->
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>工作方法<small>Method / 先定义可测指标，再写脚本自动化</small></h2>
+      <p class="sec-aside">三件工具，同一套逻辑：把「我觉得」换成「测出来」，并且让别人也能重跑。</p>
+    </div>
+    <div class="method-grid reveal">
+      <div class="method">
+        <div class="m-no">M / 01</div>
+        <h3>确定性标定</h3>
+        <p>自研 DormCalibrationRunner，在 1/60 s 虚拟时钟下跑 48 工况 × 2 重复，双进程 A/A 对比。结果不一致就说明系统里还有不确定源。</p>
+        <div class="m-val">40,204 步 · 0 差异</div>
+      </div>
+      <div class="method">
+        <div class="m-no">M / 02</div>
+        <h3>画面直方图验收</h3>
+        <p>固定 12 机位 + 阈值判据（过曝 ≤0.12%、死黑 ≤3.41%、b−r 色偏分层），每轮输出图 + JSON，可逐版对比、可写进交接文档。</p>
+        <div class="m-val">12 机位 / 每轮全量</div>
+      </div>
+      <div class="method">
+        <div class="m-no">M / 03</div>
+        <h3>UV 栅格检测</h3>
+        <p>把 UV 三角形栅格化到 512×512，逐像素统计被覆盖次数。重叠率是数出来的，不是看出来的，因此能作为验收门禁。</p>
+        <div class="m-val">512² · 18.8% → 0.0%</div>
+      </div>
+    </div>
+    <blockquote class="quote">
+      习惯用数据说话：不凭肉眼判断「卡不卡」「好不好看」，而是先定义可测指标，再写脚本把测量自动化。工程上坚持<b>单一真源</b>与<b>自动化门禁</b>，能把重复工序沉淀成可复用工具。
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= 交付 ================= -->
+<section class="section" id="deliver">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>交付物<small>Deliverables / 可随邮件附送或现场演示</small></h2>
+      <p class="sec-aside">代码与工程记录可按需提供；作品集站与简历保持同一套数字口径。</p>
+    </div>
+    <div class="deliver reveal">
+      <div class="d-card">
+        <div class="d-top"><h3>UE5 实机包</h3><span class="d-ico">BUILD</span></div>
+        <p>可运行打包程序<br>UAT Cook · PSO 缓存</p>
+      </div>
+      <div class="d-card">
+        <div class="d-top"><h3>演示片</h3><span class="d-ico">2′11″</span></div>
+        <p>1920×1080 · 30 fps<br>PIE 实机录屏 + 数据对比卡</p>
+      </div>
+      <div class="d-card">
+        <div class="d-top"><h3>作品展示</h3><span class="d-ico">5 P</span></div>
+        <p>PDF · 按岗位定制<br>版式与本站同源</p>
+      </div>
+      <div class="d-card">
+        <div class="d-top"><h3>技术卷宗</h3><span class="d-ico">21 P</span></div>
+        <p>54 图证据链<br>从需求到验收的完整记录</p>
+      </div>
+    </div>
+    <p class="deliver-note">以上材料可随邮件附送或面试现场演示；代码与工程记录可按需提供。</p>
+  </div>
+</section>
+
+<!-- ================= 联系 ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2>找一位能把<span>画面</span><br>讲成数字的人。</h2>
+        <p class="lead">2027 届数字媒体技术本科，主攻技术美术渲染与工具向。现可全职实习，期望城市广州 / 深圳 / 南宁。</p>
+        <div class="contact-list">
+          <div class="c-row"><span>EMAIL</span><span><a href="mailto:528385523@qq.com">528385523@qq.com</a></span></div>
+          <div class="c-row"><span>PHONE</span><span><a href="tel:+8619897664295">198 9766 4295</a></span></div>
+          <div class="c-row"><span>BASE</span><span>广西南宁 · 可到岗实习</span></div>
+          <div class="c-row"><span>STATUS</span><span>2027.07 毕业 · 秋招补录 / 寒假实习 / 春招</span></div>
+        </div>
+      </div>
+      <aside class="contact-card">
+        <div class="cc-title">OPEN TO / 联系方式说明</div>
+        <ul>
+          <li><i>01</i><span>邮件最好附上岗位 JD，我会按 JD 调整作品展示的侧重点。</span></li>
+          <li><i>02</i><span>面试可现场跑 UE5 实机包，或按需提供工程与源码记录。</span></li>
+          <li><i>03</i><span>本站数字均对齐工作区实测记录（2026-12-07 口径：62,945 行 C++ · 195 项自动化 0 失败），可复验。</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>
+      数据口径：所有数字取自工作区实测记录（STATUS.md / 自动化报告），并非简历转述；<br>
+      Blender 对象数与 UE Actor 数为两个口径，已分别标注。本站图片为 UE 5.4 实机渲染与 PIE 录屏截帧；代码行数为非空行口径。
+    </p>
+    <span class="f-mark">黄健 · 技术美术作品集 · 2026.12</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true">
+  <button class="lb-btn lb-close" type="button" aria-label="关闭">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="上一张">←</button>
+  <button class="lb-btn lb-next" type="button" aria-label="下一张">→</button>
+  <img id="lbImg" src="data:," alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* ---------- 入场动效 ---------- */
+  var revealEls = $$('.reveal');
+  if (hasIO) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- 数据条 ---------- */
+  function fillBars(container){
+    $$('.bar', container).forEach(function(b){
+      var w = b.getAttribute('data-w');
+      if (w !== null) { b.style.width = w + '%'; }
+    });
+  }
+  if (hasIO) {
+    var bio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { fillBars(e.target); bio.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    $$('.chart').forEach(function(c){ bio.observe(c); });
+  } else {
+    $$('.chart').forEach(fillBars);
+  }
+
+  /* ---------- 指标数字滚动 ---------- */
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var t0 = null, dur = 1200;
+    function fmt(v){ return v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(target);
+    }
+    requestAnimationFrame(step);
+  }
+  if (hasIO && !reduce) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    $$('[data-count]').forEach(function(el){ cio.observe(el); });
+  }
+
+  /* ---------- 导航：高亮 / 移动端菜单 / 进度 / 回到顶部 ---------- */
+  var nav = $('#nav'), toggle = $('#navToggle');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  });
+  var links = $$('.nav-links a');
+  links.forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }); });
+  var sections = links.map(function(a){
+    var id = a.getAttribute('href');
+    return { link: a, el: id ? document.querySelector(id) : null };
+  }).filter(function(s){ return s.el; });
+  var progress = $('#progress'), toTop = $('#toTop');
+  toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  var ticking = false;
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY + 120, current = null;
+    sections.forEach(function(s){ if (s.el.offsetTop <= y) current = s; });
+    links.forEach(function(a){ a.classList.remove('is-active'); });
+    if (current) current.link.classList.add('is-active');
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max * 100) : 0) + '%';
+    toTop.classList.toggle('show', window.scrollY > 900);
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* ---------- 训练流程播放器 ---------- */
+  var player = $('#player');
+  if (player) {
+    var frames = $$('.pf', player), segsBox = $('#pbSegs'), playBtn = $('#pbPlay');
+    var chips = $$('#chips button');
+    var psK = $('#psK'), psT = $('#psT'), psD = $('#psD'), pbNow = $('#pbNow'), pbTotal = $('#pbTotal');
+    if (pbTotal) pbTotal.textContent = (frames.length < 10 ? '0' : '') + frames.length;
+    var idx = 0, playing = !reduce, inView = false, hover = false, raf = null, tStart = 0, HOLD = 4200;
+    var segs = frames.map(function(f, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pb-seg';
+      b.setAttribute('aria-label', '第 ' + (i + 1) + ' 帧：' + f.getAttribute('data-t'));
+      b.appendChild(document.createElement('i'));
+      b.addEventListener('click', function(){ go(i); });
+      segsBox.appendChild(b);
+      return b;
+    });
+    function chipFor(i){ var c = 0; chips.forEach(function(ch, k){ if (i >= +ch.getAttribute('data-go')) c = k; }); return c; }
+    function go(i){
+      idx = (i + frames.length) % frames.length;
+      frames.forEach(function(f, k){ f.classList.toggle('is-on', k === idx); });
+      segs.forEach(function(s, k){ s.classList.toggle('done', k < idx); s.firstChild.style.width = k < idx ? '100%' : '0'; });
+      var f = frames[idx];
+      psK.textContent = f.getAttribute('data-k');
+      psT.textContent = f.getAttribute('data-t');
+      psD.textContent = f.getAttribute('data-d');
+      pbNow.textContent = (idx < 9 ? '0' : '') + (idx + 1);
+      var c = chipFor(idx);
+      chips.forEach(function(ch, k){ ch.classList.toggle('is-on', k === c); });
+      var nx = frames[(idx + 1) % frames.length];
+      if (nx.loading === 'lazy') nx.loading = 'eager';
+      tStart = performance.now();
+    }
+    function tick(now){
+      raf = requestAnimationFrame(tick);
+      if (!playing || !inView || hover || document.hidden) { tStart = now - (segs[idx].firstChild._p || 0) * HOLD; return; }
+      var p = Math.min((now - tStart) / HOLD, 1);
+      segs[idx].firstChild._p = p;
+      segs[idx].firstChild.style.width = (p * 100) + '%';
+      if (p >= 1) { segs[idx].firstChild._p = 0; go(idx + 1); }
+    }
+    function setPlaying(v){
+      playing = v;
+      player.classList.toggle('paused', !v);
+      playBtn.textContent = v ? '❚❚' : '▶';
+      playBtn.setAttribute('aria-label', v ? '暂停' : '播放');
+    }
+    playBtn.addEventListener('click', function(){ setPlaying(!playing); });
+    $('.ps-nav.prev', player).addEventListener('click', function(){ segs[idx].firstChild._p = 0; go(idx - 1); });
+    $('.ps-nav.next', player).addEventListener('click', function(){ segs[idx].firstChild._p = 0; go(idx + 1); });
+    chips.forEach(function(ch){ ch.addEventListener('click', function(){ segs[idx].firstChild._p = 0; go(+ch.getAttribute('data-go')); }); });
+    var stage = $('.player-stage', player);
+    stage.addEventListener('mouseenter', function(){ hover = true; });
+    stage.addEventListener('mouseleave', function(){ hover = false; });
+    player.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight') { segs[idx].firstChild._p = 0; go(idx + 1); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { segs[idx].firstChild._p = 0; go(idx - 1); e.preventDefault(); }
+      else if (e.key === ' ' && e.target === player) { setPlaying(!playing); e.preventDefault(); }
+    });
+    var sx = null;
+    stage.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { segs[idx].firstChild._p = 0; go(idx + (dx < 0 ? 1 : -1)); }
+    });
+    if (hasIO) {
+      new IntersectionObserver(function(en){ inView = en[0].isIntersecting; }, { threshold: 0.35 }).observe(player);
+    } else { inView = true; }
+    setPlaying(playing);
+    go(0);
+    raf = requestAnimationFrame(tick);
+  }
+
+  /* ---------- 改前 / 改后 对照 ---------- */
+  var cmp = $('#compare');
+  if (cmp) {
+    var range = $('input', cmp);
+    range.addEventListener('input', function(){ cmp.style.setProperty('--pos', range.value + '%'); });
+  }
+
+  /* ---------- 灯箱 ---------- */
+  var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+  var pool = [], cur = 0, lastFocus = null;
+  function collect(){
+    pool = $$('img.zoomable, .player-stage .pf');
+  }
+  function capOf(img){
+    var fig = img.closest('figure');
+    if (fig && $('figcaption b', fig)) return $('figcaption b', fig).textContent;
+    return img.getAttribute('data-t') || img.alt || '';
+  }
+  function show(i){
+    cur = (i + pool.length) % pool.length;
+    var img = pool[cur];
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lbCap.innerHTML = '';
+    lbCap.appendChild(document.createTextNode(capOf(img)));
+    var s = document.createElement('span'); s.textContent = (cur + 1) + ' / ' + pool.length; lbCap.appendChild(s);
+  }
+  function open(img){
+    collect();
+    lastFocus = document.activeElement;
+    show(pool.indexOf(img));
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (player) setPlaying(false);
+    $('.lb-close', lb).focus();
+  }
+  function close(){
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t.matches && t.matches('img.zoomable')) open(t);
+  });
+  if (player) $('.player-stage', player).addEventListener('click', function(e){
+    if (e.target.closest('.ps-nav')) return;
+    open(frames[idx]);
+  });
+  $('.lb-close', lb).addEventListener('click', close);
+  $('.lb-prev', lb).addEventListener('click', function(){ show(cur - 1); });
+  $('.lb-next', lb).addEventListener('click', function(){ show(cur + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(cur + 1);
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+})();
+</script>
+</body>
+</html>
