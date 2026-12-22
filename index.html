@@ -268,6 +268,13 @@ a{color:inherit;text-decoration:none}
 .tag--core{border-color:rgba(227,154,92,.45);color:var(--amber)}
 .tag--new{border-color:rgba(69,199,184,.55);color:var(--teal);background:rgba(69,199,184,.06)}
 .tag--prog{border-color:rgba(217,106,82,.4);color:var(--red)}
+.case-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.link-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--teal);border:1px solid rgba(69,199,184,.48);background:rgba(69,199,184,.07);transition:all .2s ease}
+.link-chip:hover{background:rgba(69,199,184,.18);border-color:var(--teal);color:#fff;transform:translateY(-1px)}
+.link-chip--ghost{color:var(--ink-soft);border-color:var(--line-strong);background:transparent}
+.link-chip--ghost:hover{color:#fff;border-color:rgba(232,242,240,.45);background:rgba(255,255,255,.05)}
+.d-card .d-link{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--teal);border-bottom:1px solid rgba(69,199,184,.4);padding-bottom:1px}
+.d-card .d-link:hover{color:#fff;border-bottom-color:#fff}
 .reel-chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .reel-chapters button{
   font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);
@@ -979,6 +986,10 @@ video.video-slot{object-fit:cover;background:#000}
             <div class="spec-row"><dt>剖析</dt><dd>通过 <code>-d3ddebug</code> 捕获并修复了 UE 5.9 <code>FScreenPassVS</code> → <code>FTacticalScanPS</code> 的 <code>SV_Position</code> / <code>FStereoPSInput</code> 签名链接错误（PSO <code>0x80070057</code>）；同时在材质版中将 LWC <code>PreViewTranslation</code> 修正为 <code>PrimaryView.PreViewTranslation</code>。</dd></div>
             <div class="spec-row spec-row--review"><dt>复盘</dt><dd>本机未安装 RenderDoc，因此采用 UE 5.9 原生 <code>ProfileGPU</code> + <code>-d3ddebug</code> + Python 像素误差验证闭环；后续可将多目标轮廓升级为独立 Compute Jump-Flood 泛光管线。</dd></div>
           </dl>
+          <div class="case-links">
+            <a class="link-chip" href="https://github.com/kuisua/ue5-rendering-ta-toolkit/tree/main/Plugins/TacticalScanPass" target="_blank" rel="noopener noreferrer">GitHub 源码 · Plugins/TacticalScanPass ↗</a>
+            <a class="link-chip link-chip--ghost" href="https://github.com/kuisua/ue5-rendering-ta-toolkit/blob/main/Plugins/TacticalScanPass/Shaders/Private/TacticalScan.usf" target="_blank" rel="noopener noreferrer">HLSL 核心 · TacticalScan.usf ↗</a>
+          </div>
         </div>
       </div>
     </article>
@@ -1053,6 +1064,10 @@ video.video-slot{object-fit:cover;background:#000}
             <div class="spec-row"><dt>剖析</dt><dd>UE 5.9 <code>ProfileGPU</code> 将 AsyncCompute 与 Graphics 队列拆分为独立表格打印，脚本通过选取最大 <code>&lt;root&gt;</code> 表精准分离出真实 Graphics 主 pass（如 <code>MegaLights 4.681 ms</code>），消除漏计误差。</dd></div>
             <div class="spec-row spec-row--review"><dt>复盘</dt><dd>双门禁 <code>G6 Low SSIM 0.498 WARN</code> 为预期物理边界：Low 档关闭 Lumen GI 与体积雾后暗部对比度变化明显。将告警阈值诚实保留在报告里，比强行放宽门禁更符合工程实践。</dd></div>
           </dl>
+          <div class="case-links">
+            <a class="link-chip" href="https://github.com/kuisua/ue5-rendering-ta-toolkit/tree/main/Tools/DualGate" target="_blank" rel="noopener noreferrer">GitHub 源码 · Tools/DualGate ↗</a>
+            <a class="link-chip link-chip--ghost" href="https://github.com/kuisua/ue5-rendering-ta-toolkit/tree/main/Tools/DualGate/sample_data" target="_blank" rel="noopener noreferrer">实测 JSON 样例 · sample_data ↗</a>
+          </div>
         </div>
       </div>
     </article>
@@ -1475,10 +1490,12 @@ video.video-slot{object-fit:cover;background:#000}
       <div class="d-card">
         <div class="d-top"><h3>RDG 渲染插件</h3><span class="d-ico">C++/.usf</span></div>
         <p>TacticalScanPass 独立插件<br>零第三方资产 · 双端编译</p>
+        <a class="d-link" href="https://github.com/kuisua/ue5-rendering-ta-toolkit/tree/main/Plugins/TacticalScanPass" target="_blank" rel="noopener noreferrer">GitHub 开源仓 ↗</a>
       </div>
       <div class="d-card">
         <div class="d-top"><h3>双门禁脚本</h3><span class="d-ico">PYTHON</span></div>
         <p>run_dual_gate.py<br>画质 SSIM × ProfileGPU 报表</p>
+        <a class="d-link" href="https://github.com/kuisua/ue5-rendering-ta-toolkit/tree/main/Tools/DualGate" target="_blank" rel="noopener noreferrer">GitHub 开源仓 ↗</a>
       </div>
       <div class="d-card">
         <div class="d-top"><h3>毕设实机与卷宗</h3><span class="d-ico">BUILD / 21P</span></div>
