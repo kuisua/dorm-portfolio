@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黄健 · 技术美术作品集 | UE5 宿舍火灾实训系统 · 毕业设计</title>
-<meta name="description" content="黄健的技术美术作品集。主案例：基于 UE5 的大学宿舍火灾灭火实训虚拟仿真系统（62,945 行 C++、195 项自动化测试、分步语音教程、双手骨骼持物、湿毛巾与低姿撤离、10 项语音复盘）；支撑案例：Blender 程序化建模管线、Lightmap UV 自动化修复、12 机位量化验收与纯 C++ UMG 界面体系重构。">
+<title>黄健 · 渲染向游戏技术美术作品集 | UE 5.9 RDG / Shader / MegaLights · 毕业设计</title>
+<meta name="description" content="黄健的渲染向游戏技术美术作品集。三大 UE 5.9 实机渲染专题：动态气象 Substrate 环境材质、C++ FSceneViewExtension + RDG + HLSL 插件 TacticalScanPass、RTX 4060 GPU 帧剖析与 MegaLights 对比（-70.8% 帧耗）；另附 62,945 行 C++ 宿舍消防实训毕设与 Blender 程序化管线作为工程底座。">
 <meta name="theme-color" content="#070B0E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="黄健 · 技术美术作品集">
-<meta property="og:description" content="UE5 宿舍火灾灭火实训仿真系统 · 62,945 行 C++ · 195 项自动化测试 0 失败 · 10 项过程评分与全流程交互体验">
-<meta property="og:image" content="assets/scene-fire-clean.jpg">
+<meta property="og:title" content="黄健 · 渲染向游戏技术美术作品集">
+<meta property="og:description" content="UE 5.9 实机综合主片 (54s) · TacticalScanPass RDG 0.128 ms · GPU 优化 -70.8% · MegaLights -25.1% · 74,597 行 UE5 C++/HLSL">
+<meta property="og:image" content="assets/hero-reel-poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070B0E'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' fill='none' stroke='%2345C7B8' stroke-opacity='.6'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' fill='%2345C7B8' text-anchor='middle'%3EHJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
@@ -149,8 +149,10 @@ a{color:inherit;text-decoration:none}
 .hero-actions{display:flex;align-items:center;gap:12px;margin-top:34px;flex-wrap:wrap}
 .btn{
   display:inline-flex;align-items:center;gap:10px;
-  padding:11px 20px;font-size:13px;letter-spacing:.06em;
+  padding:11px 20px;font-family:inherit;font-size:13px;letter-spacing:.06em;
+  background:transparent;color:var(--ink);cursor:pointer;
   border:1px solid var(--line-strong);
+  appearance:none;-webkit-appearance:none;
   transition:all .2s ease;
 }
 .btn-primary{background:var(--teal);color:#04100F;border-color:var(--teal);font-weight:700}
@@ -264,7 +266,21 @@ a{color:inherit;text-decoration:none}
   padding:4px 9px;border:1px solid var(--line-strong);color:var(--ink-soft);white-space:nowrap;
 }
 .tag--core{border-color:rgba(227,154,92,.45);color:var(--amber)}
+.tag--new{border-color:rgba(69,199,184,.55);color:var(--teal);background:rgba(69,199,184,.06)}
 .tag--prog{border-color:rgba(217,106,82,.4);color:var(--red)}
+.reel-chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.reel-chapters button{
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);
+  border:1px solid var(--line);padding:6px 10px;background:rgba(14,22,27,.65);
+  cursor:pointer;transition:all .2s ease;white-space:nowrap;
+}
+.reel-chapters button b{color:var(--teal);font-weight:400;margin-right:6px}
+.reel-chapters button:hover{border-color:var(--line-strong);color:#fff}
+.reel-chapters button.is-on{border-color:var(--teal);color:#fff;background:rgba(69,199,184,.11)}
+.plate-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.plate-grid-2 .plate{padding:7px}
+.plate-grid-2 .plate figcaption{font-size:9.5px;padding-top:8px;letter-spacing:.06em}
+.render-note{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--dim-2);letter-spacing:.06em;line-height:1.7}
 .case-body{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:start}
 .case-body--rev .case-media{order:2}
 .case-body--rev .case-text{order:1}
@@ -711,6 +727,9 @@ video.video-slot{object-fit:cover;background:#000}
   .feature-stats{grid-template-columns:1fr}
   .fstat{border-right:0}
   .interact-grid{grid-template-columns:minmax(0,1fr)}
+  .plate-grid-2{grid-template-columns:1fr}
+  .reel-chapters{gap:6px}
+  .reel-chapters button{padding:5px 8px;font-size:9.5px}
   .hero-meta{gap:16px}
   .hero-lead{max-width:100%}
   .case-media .stack{gap:10px}
@@ -718,6 +737,9 @@ video.video-slot{object-fit:cover;background:#000}
   .contact{margin-top:72px;padding-top:48px}
   .footer{margin-top:56px}
   .hero h1 em{letter-spacing:.28em}
+  .compare .cmp-tag{font-size:8.5px;letter-spacing:.04em;padding:3px 6px;top:8px}
+  .compare .cmp-tag.l{left:8px}
+  .compare .cmp-tag.r{right:8px}
 }
 @media print{
   body{background:#fff;color:#111}
@@ -743,8 +765,9 @@ video.video-slot{object-fit:cover;background:#000}
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="页面导航">
-      <a href="#feature">主案例</a>
-      <a href="#cases">支撑案例</a>
+      <a href="#render-works">核心渲染</a>
+      <a href="#feature">工程底座</a>
+      <a href="#cases">管线佐证</a>
       <a href="#skills">能力</a>
       <a href="#method">方法</a>
       <a href="#contact">联系</a>
@@ -759,94 +782,299 @@ video.video-slot{object-fit:cover;background:#000}
       <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="dot"></span>
-          <span class="kicker">2027 届 · 数字媒体技术 · 技术美术</span>
+          <span class="kicker">2027 届 · 数字媒体技术 · 渲染向游戏技术美术</span>
         </div>
-        <h1>黄健<em>HUANG JIAN / TECHNICAL ARTIST</em></h1>
+        <h1>黄健<em>HUANG JIAN / RENDERING TA</em></h1>
         <div class="hero-role">
-          <span>渲染向</span><span class="sep">/</span><span>工具向</span><span class="sep">/</span><span>UE5 客户端</span>
+          <span>UE5 渲染向</span><span class="sep">/</span><span>HLSL &amp; RDG</span><span class="sep">/</span><span>GPU 性能剖析</span><span class="sep">/</span><span>工具管线</span>
         </div>
         <p class="hero-lead">
-          毕业设计主案例：基于 UE5 的大学宿舍火灾灭火实训虚拟仿真系统——<b><span class="num">62,945</span> 行 C++</b>
-          （195 项测试 0 失败）、6 条训练情景、64 路分轨语音音效，把「分步高亮语音教程—报警—断电—双手取瓶—三态判灭与灼烧—湿毛巾与低姿撤离（减烟 89%）—10 项语音复盘」做成可反复运行、可实时调参的闭环交互体验。
-          另有 Blender → UE5 程序化管线（1,897 对象收敛为 <b>774 Actor</b>、UV1 重叠 <b>0.0%</b>）与纯 C++ UMG 界面体系重构作为支撑案例。
+          聚焦 <b>UE 5.9 实时渲染管线与性能优化</b>：交付三大本机实机渲染专题——动态气象 Substrate 环境材质、自研 C++ <b><span class="num">FSceneViewExtension</span> + RDG + HLSL</b> 插件（<code>TacticalScanPass</code>，Post-TSR HDR 注入 <b><span class="num">0.128 ms</span></b>）、以及 RTX 4060 Laptop 实测 <b><span class="num">-70.8%</span></b> 帧耗优化、MegaLights 15 光源对比与零耦合双门禁。另有 <b><span class="num">62,945</span> 行 C++</b> 宿舍消防实训毕设（195 项测试 0 失败）与 Blender 程序化管线作为工程底座。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#feature">观看训练流程 <span class="mono">↓</span></a>
+          <a class="btn btn-primary" href="#render-works">浏览渲染专题 <span class="mono">↓</span></a>
+          <button class="btn btn-ghost" type="button" id="playHeroReelBtn">播放 54s 主片 <span class="mono">▶</span></button>
           <a class="btn btn-ghost" href="#contact">联系方式</a>
         </div>
         <div class="hero-meta">
-          <div><span>Base</span><span>广西南宁 · 可实习</span></div>
+          <div><span>Base</span><span>广西南宁 · 面向广深 / 南宁</span></div>
           <div><span>Graduate</span><span>2027.07</span></div>
-          <div><span>Focus</span><span>消防实训系统 / 程序化管线 / Lightmap UV</span></div>
+          <div><span>Hardware</span><span>RTX 4060 Laptop · UE 5.9 (DX12 SM6)</span></div>
         </div>
       </div>
 
       <div class="hero-media">
         <div class="hero-plate-wrap reveal">
           <figure class="plate">
-            <video class="hero-video" controls playsinline preload="metadata" poster="assets/scene-fire-clean.jpg">
-              <source src="assets/hero-demo.mp4" type="video/mp4">
+            <video id="heroReelVideo" class="hero-video" controls playsinline preload="metadata" poster="assets/hero-reel-poster.jpg">
+              <source src="assets/hero-reel.mp4" type="video/mp4">
             </video>
-            <figcaption><b>实机演练录屏 · 交互全流程演示</b><span>UE 5.4 实机 · 3′43″ · 含语音音效</span></figcaption>
+            <figcaption><b>UE 5.9 渲染向 TA 实机综合主片 · 前 15s 纯视觉高光</b><span>1920×1080 · 24fps · 0′54″ · 12.7 MB · 含环境音</span></figcaption>
           </figure>
+          <div class="reel-chapters" id="reelChapters" aria-label="主片章节跳转">
+            <button type="button" class="is-on" data-seek="0"><b>00:00</b>前 15s 高光</button>
+            <button type="button" data-seek="15"><b>00:15</b>01 暴雨材质</button>
+            <button type="button" data-seek="28.5"><b>00:28</b>02 RDG 脉冲</button>
+            <button type="button" data-seek="39.5"><b>00:40</b>03 优化与 MegaLights</button>
+          </div>
         </div>
-        <div class="hero-vertical">REALTIME / BLUEPRINT / DATA</div>
+        <div class="hero-vertical">UE 5.9 / RDG / SUBSTRATE / MEGALIGHTS</div>
       </div>
     </div>
 
     <!-- 指标条 -->
     <div class="metrics reveal">
       <div class="metric">
-        <div class="metric-val"><span data-count="62945">62,945</span><small>行</small></div>
-        <div class="metric-label">核心 C++ 代码量</div>
-        <div class="metric-note">124 核心文件 / 49,397 行内核</div>
+        <div class="metric-val"><span data-count="0.128" data-dec="3">0.128</span><small>ms</small></div>
+        <div class="metric-label">C++ RDG 扫描 Pass</div>
+        <div class="metric-note">1080p ProfileGPU · TSR 67% 快 6.6%</div>
       </div>
       <div class="metric">
-        <div class="metric-val"><span data-count="195">195</span><small>项</small></div>
-        <div class="metric-label">自动化测试 · 0 失败</div>
-        <div class="metric-note">39 测试文件 / 31 套件 / 13,548 行</div>
+        <div class="metric-val">-70.8<small>%</small></div>
+        <div class="metric-label">GPU 帧耗优化降幅</div>
+        <div class="metric-note">40.99 → 11.95 ms · 6 机位均值</div>
       </div>
       <div class="metric">
-        <div class="metric-val">1,897 → 774</div>
-        <div class="metric-label">Blender 对象 → UE Actor</div>
-        <div class="metric-note">13 合并网格 / 685 引用零缺失</div>
+        <div class="metric-val">-25.1<small>%</small></div>
+        <div class="metric-label">MegaLights 15 光源降耗</div>
+        <div class="metric-note">26.40 → 19.76 ms · ShadowDepths -70.6%</div>
       </div>
       <div class="metric">
-        <div class="metric-val">0.0<small>%</small></div>
-        <div class="metric-label">Lightmap UV1 重叠</div>
-        <div class="metric-note">xatlas 重打包 · 警告 13 → 0</div>
+        <div class="metric-val"><span data-count="74597">74,597</span><small>行</small></div>
+        <div class="metric-label">UE5 C++ / HLSL 总量</div>
+        <div class="metric-note">毕设 62,945 + UE 5.9 渲染 11,652</div>
       </div>
       <div class="metric">
-        <div class="metric-val"><span data-count="5.12" data-dec="2">5.12</span><small>ms</small></div>
-        <div class="metric-label">720p 原生均帧</div>
-        <div class="metric-note">60 FPS 预算内 · 40,204 步 0 差异</div>
+        <div class="metric-val">7/8<small>PASS</small></div>
+        <div class="metric-label">自动化双门禁验收</div>
+        <div class="metric-note">High 84 FPS · 显存 335 MB · 195 测试</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 主案例 ================= -->
+<!-- ================= 核心渲染专题 ================= -->
 <main>
+<section class="section" id="render-works">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>核心渲染专题<small>UE 5.9 Real-Time Rendering / RTX 4060 Laptop 实测</small></h2>
+      <p class="sec-aside">三项围绕东方雨巷（L_RainAlley_Showcase）独立推进的 UE 5.9 渲染专题：动态气象 Substrate 材质、C++ RDG/HLSL 插件与 GPU 帧剖析双门禁。全部数据 100% 取自本机实机采集。</p>
+    </div>
+
+    <!-- ===== R-01 作品 1 ===== -->
+    <article class="case" id="work-01">
+      <div class="case-head">
+        <div class="case-no">WORK<b>01</b></div>
+        <div class="case-title">
+          <h3>动态气象与 Substrate 环境材质系统</h3>
+          <p class="case-sub">MPC 全局驱动 · Triplanar 三平面投射 · HeightBlend 积水涟漪 · HISM 植被 WPO 交互</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag tag--new">UE 5.9 · Substrate</span>
+          <span class="tag">材质 / Shader</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-media">
+          <div class="compare" style="--pos:52%">
+            <img src="assets/w1-clear.jpg" loading="lazy" alt="晴夜 Clear 预设下的东方雨巷 ShowcaseCam_01" width="1600" height="900">
+            <img class="cmp-after" src="assets/w1-storm.jpg" loading="lazy" alt="暴雨 Storm 预设下的东方雨巷 ShowcaseCam_01，湿润高光与积水雾气显著增强" width="1600" height="900">
+            <span class="cmp-tag l">Clear 晴夜</span><span class="cmp-tag r">Storm 暴雨</span>
+            <div class="cmp-line"></div><div class="cmp-knob">⇆</div>
+            <input type="range" min="0" max="100" value="52" aria-label="拖动对比晴夜与暴雨天气渐变效果">
+          </div>
+          <p class="caption">拖动滑块对比同机位 ShowcaseCam_01：Wetness 0.02 → 0.94 单帧平滑演变，驱动石板积水反射、雨丝倾角、体积雾与真实雨夜空间音效联动。</p>
+          <div class="plate-grid-2">
+            <figure class="plate">
+              <img class="zoomable" src="assets/w1-debug-grid.jpg" loading="lazy" alt="作品 1 Debug 调试通道网格：Roughness / WetnessMask / HeightBlend / ShaderComplexity" width="1600" height="1046">
+              <figcaption><b>Debug 通道核验</b><span>Roughness / Wetness / HeightBlend</span></figcaption>
+            </figure>
+            <figure class="plate">
+              <img class="zoomable" src="assets/w1-foliage-bend.jpg" loading="lazy" alt="官方 Manny 角色穿越蕨类丛前后的 WPO 径向交互对比" width="1600" height="559">
+              <figcaption><b>HISM 植被 WPO 交互</b><span>1800 cm 距离剔除 · Foot IK</span></figcaption>
+            </figure>
+          </div>
+          <figure class="plate" style="margin-top:12px">
+            <img class="zoomable" src="assets/w1-arch.jpg" loading="lazy" alt="作品 1 MPC 全局参数与 Substrate 材质函数架构拆解图" width="1600" height="900">
+            <figcaption><b>材质函数架构拆解</b><span>MF_TriplanarWorld · MF_WeatherWetness · MPC 全局总线</span></figcaption>
+          </figure>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>雨夜环境若仅靠静态贴图与粒子叠加，无法做到「晴→细雨→暴雨」实时连续演变；大面积古石墙易露 UV 接缝，植被缺乏角色穿行物理反馈。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>目标硬件 RTX 4060 Laptop（8 GB 显存），须在 UE 5.9 <b>Substrate Blendable GBuffer</b> 下控制 BasePass 指令与采样数，并保持 High/Mid/Low 三档严格单调降阶。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd>以 <code>MPC_Weather</code> 作为单一参数真源，联动湿润度、积水高度、雨强、风力与雾密度；封装 <code>MF_WeatherWetness</code>（HeightBlend 积水遮罩 + 距离剔除波纹涟漪）与 <code>MF_TriplanarWorld</code>（世界空间三平面无接缝投射）；硬表面走 Nanite，蕨类走 <b>HISM LOD 0/1/2 + <code>WPODisableDistance=1800</code></b>，并接入官方 Manny 角色 Foot IK、足部水洼涟漪与 16 条真实环境 WAV 空间音效。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>修复 UE 5.9 <code>EMaterialQualityLevel</code> 枚举反转（<code>Low=0, High=1, Medium=2</code>）后，全部材质指令数严格单调递减：三平面石墙 <span class="n">512 → 480 → 400 PS</span>、纹理采样 <span class="n">15 → 9 (-40%) → 7</span>；地面高度混合 <span class="n">526 → 519 → 452 PS</span>；1080p 晴/雨各机位稳控 <span class="n">11.1 – 13.5 ms</span>。</dd></div>
+            <div class="spec-row"><dt>剖析</dt><dd>初版 <code>Medium</code> 档指令数反超 <code>High</code> 档，追溯 UE 5.9 <code>SceneTypes.h:130-137</code> 才发现枚举值并不是线性的 0/1/2——所有涉及 QualitySwitch 的管线工具必须显式按枚举名映射。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>场景采用第三方扫描资产（隔离于 <code>ThirdParty_Megascans/</code> 不进开源库）；后续若扩展大世界，可进一步将足部涟漪迁移至 RenderTarget 动态拖尾缓冲区以支持多角色同时交互。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== R-02 作品 2 ===== -->
+    <article class="case" id="work-02">
+      <div class="case-head">
+        <div class="case-no">WORK<b>02</b></div>
+        <div class="case-title">
+          <h3>TacticalScanPass：C++ SVE + RDG + HLSL 插件</h3>
+          <p class="case-sub">FSceneViewExtensionBase · GlobalShader · Post-TSR HDR 注入 · 动态分辨率 A/B 实测</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag tag--new">纯自研插件 · 零第三方资产</span>
+          <span class="tag tag--core">核心管线作品</span>
+        </div>
+      </div>
+      <div class="case-body case-body--rev">
+        <div class="case-media">
+          <div class="compare" style="--pos:54%">
+            <img src="assets/w2-rdg-composite.jpg" loading="lazy" alt="TacticalScanPass RDG 成片，三类 CustomStencil 目标（灯笼金/宝箱翠/火盆红）同步高亮" width="1600" height="900">
+            <img class="cmp-after" src="assets/w2-rdg-edges.jpg" loading="lazy" alt="Depth 与 Normal Sobel 边缘掩码调试视图" width="1600" height="900">
+            <span class="cmp-tag l">RDG 成片 (Post-TSR)</span><span class="cmp-tag r">Depth+Normal 边缘掩码</span>
+            <div class="cmp-line"></div><div class="cmp-knob">⇆</div>
+            <input type="range" min="0" max="100" value="54" aria-label="拖动对比 RDG 扫描成片与边缘掩码调试视图">
+          </div>
+          <p class="caption">拖动滑块验证像素级 1:1 对齐：左为 Post-TSR HDR 合成成片，右为 <code>EdgeMaskOnly</code> 调试视图（已增益展示）。三类目标语义高亮：1=灯笼金 / 2=宝箱翠 / 3=火盆红。</p>
+          <div class="chart">
+            <div class="chart-title"><span>PROFILEGPU 单 PASS 耗时 (ms)</span><span>1080p vs TSR 67%</span></div>
+            <div class="bar-row">
+              <span class="bar-label">100% · RDG SVE</span>
+              <div class="bar-track"><div class="bar" data-w="84.8"></div></div>
+              <span class="bar-val">0.128 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">100% · PPM 材质</span>
+              <div class="bar-track"><div class="bar is-amber" data-w="72.8"></div></div>
+              <span class="bar-val">0.110 ms</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">TSR 67% · RDG</span>
+              <div class="bar-track"><div class="bar" data-w="93.4"></div></div>
+              <span class="bar-val">0.141 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">TSR 67% · PPM</span>
+              <div class="bar-track"><div class="bar is-warn" data-w="100"></div></div>
+              <span class="bar-val">0.151 ms</span>
+            </div>
+          </div>
+          <div class="plate-grid-2">
+            <figure class="plate">
+              <img class="zoomable" src="assets/w2-pulse-strip.jpg" loading="lazy" alt="战术扫描脉冲近中远扩散阶段连续截图拼板" width="1600" height="995">
+              <figcaption><b>脉冲前沿扩散序列</b><span>Near → Mid (Stencil) → Far</span></figcaption>
+            </figure>
+            <figure class="plate">
+              <img class="zoomable" src="assets/w2-tsr-align.jpg" loading="lazy" alt="TSR 67% 动态分辨率下 RDG 与后处理材质版视口对齐实测对比" width="1600" height="998">
+              <figcaption><b>TSR 67% 对齐核验</b><span>RDG 零视口偏移 · 快 6.6%</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>常见扫描效果只停留在蓝图 PostProcess 材质连线，难以在 C++ 渲染线程精准控制 Pass 注入点，且在 TSR 动态分辨率下易发生 SceneColor / CustomDepth UV 偏移。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>插件 <code>Plugins/TacticalScanPass/</code> 必须零第三方资产独立可加载（<code>LoadingPhase: PostConfigInit</code>），仅依赖 UE 5.9 公开模块，兼容 Substrate GBuffer 且支持 Editor 与 Runtime 双端编译。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd>继承 <code>FSceneViewExtensionBase</code>，于 <code>EPostProcessingPass::MotionBlur</code>（Post-TSR、Pre-Bloom 线性 HDR）注入自研 <code>FTacticalScanPS</code>（<code>TacticalScan.usf</code>）；用 <code>SubstratePublic_GetWorldNormal</code> 跨 Blendable/Adaptive GBuffer 重建世界法线与深度，配合 Sobel 边缘检测与 <code>CustomStencil</code> 分层高亮，并内置等效果材质版 <code>M_PP_TacticalScan</code>（<code>PS=186 / VS=147</code>）同帧 A/B 对照。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>100% 1080p 下 RDG 耗时 <span class="n">0.128 ms</span> vs PPM <span class="n">0.110 ms</span>，像素一致性 <span class="n">PSNR 20.31 dB / SSIM 0.777</span>；切至 <b>TSR 67% 动态分辨率</b>后，RDG 通过 <code>FScreenPassTextureViewportParameters</code> 保持零偏移且耗时降至 <span class="n">0.141 ms</span>（较 PPM <span class="n">0.151 ms</span> <b>快 6.6%</b>），而 PPM 版出现明显视口错位（SSIM 0.353）。</dd></div>
+            <div class="spec-row"><dt>剖析</dt><dd>通过 <code>-d3ddebug</code> 捕获并修复了 UE 5.9 <code>FScreenPassVS</code> → <code>FTacticalScanPS</code> 的 <code>SV_Position</code> / <code>FStereoPSInput</code> 签名链接错误（PSO <code>0x80070057</code>）；同时在材质版中将 LWC <code>PreViewTranslation</code> 修正为 <code>PrimaryView.PreViewTranslation</code>。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>本机未安装 RenderDoc，因此采用 UE 5.9 原生 <code>ProfileGPU</code> + <code>-d3ddebug</code> + Python 像素误差验证闭环；后续可将多目标轮廓升级为独立 Compute Jump-Flood 泛光管线。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== R-03 作品 3 ===== -->
+    <article class="case" id="work-03">
+      <div class="case-head">
+        <div class="case-no">WORK<b>03</b></div>
+        <div class="case-title">
+          <h3>GPU 帧剖析、MegaLights 实测与零耦合双门禁</h3>
+          <p class="case-sub">ProfileGPU 6 机位量化拆解 · 15 光源 VSM vs MegaLights · 画质 + 性能自动化门禁</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag tag--new">UE 5.9 · MegaLights</span>
+          <span class="tag tag--core">性能优化闭环</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-media">
+          <div class="compare" style="--pos:50%">
+            <img src="assets/w3-vsm.jpg" loading="lazy" alt="15 盏重叠投影暖光源下的传统 VSM 渲染画面（26.40 ms）" width="1600" height="900">
+            <img class="cmp-after" src="assets/w3-megalights.jpg" loading="lazy" alt="15 盏重叠投影暖光源下的 UE 5.9 MegaLights 渲染画面（19.76 ms）" width="1600" height="900">
+            <span class="cmp-tag l">VSM · 26.40 ms</span><span class="cmp-tag r">MegaLights · 19.76 ms</span>
+            <div class="cmp-line"></div><div class="cmp-knob">⇆</div>
+            <input type="range" min="0" max="100" value="50" aria-label="拖动对比 15 光源下传统 VSM 与 UE 5.9 MegaLights">
+          </div>
+          <p class="caption">拖动滑块对比 ShowcaseCam_06（15 盏重叠投影暖光源，100% 1080p）：MegaLights 将 <code>ShadowDepths</code> 由 1.73 ms 压至 0.51 ms（<b>-70.6%</b>），显存仅增 +3.7 MB。</p>
+          <div class="chart">
+            <div class="chart-title"><span>6 机位平均 GPU 帧耗 (ms)</span><span>RTX 4060 Laptop · 1080p 输出</span></div>
+            <div class="bar-row">
+              <span class="bar-label">未优化基线</span>
+              <div class="bar-track"><div class="bar is-warn" data-w="100"></div></div>
+              <span class="bar-val">40.99 ms</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">High (TSR 75%)</span>
+              <div class="bar-track"><div class="bar" data-w="29.2"></div></div>
+              <span class="bar-val">11.95 ms</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">Mid (TSR 67%)</span>
+              <div class="bar-track"><div class="bar" data-w="22.8"></div></div>
+              <span class="bar-val">9.35 ms</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">Low (TSR 58%)</span>
+              <div class="bar-track"><div class="bar" data-w="17.2"></div></div>
+              <span class="bar-val">7.05 ms</span>
+            </div>
+          </div>
+          <div class="plate-grid-2">
+            <figure class="plate">
+              <img class="zoomable" src="assets/w3-gpu-breakdown.jpg" loading="lazy" alt="四档 6 机位均值 GPU Pass 堆栈拆解图表" width="1480" height="760">
+              <figcaption><b>GPU Pass 堆栈拆解</b><span>DirectLighting / VSM / Lumen / VolFog</span></figcaption>
+            </figure>
+            <figure class="plate">
+              <img class="zoomable" src="assets/w3-vsm-cache.jpg" loading="lazy" alt="植被 WPO 距离剔除前后 VSM 缓存页热图实测对比" width="1600" height="629">
+              <figcaption><b>VSM 缓存页优化</b><span>WPO 1800 cm · ShadowDepths -13.0%</span></figcaption>
+            </figure>
+          </div>
+          <figure class="plate" style="margin-top:12px">
+            <img class="zoomable" src="assets/w3-dual-gate.jpg" loading="lazy" alt="作品 3 零耦合画质加性能双门禁自动化仪表盘（7 PASS / 1 WARN）" width="1600" height="920">
+            <figcaption><b>零耦合双门禁仪表盘</b><span>Scripts/run_dual_gate.py · 7 PASS / 1 WARN</span></figcaption>
+          </figure>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>此前毕设仅做了画质直方图验收，缺乏 GPU Pass 级量化归因与档位退化守门；且多灯雨夜场景下传统 VSM 投影开销陡增。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>全程在 RTX 4060 Laptop（8 GB 显存）上输出 <code>1920×1080</code> 实机数据，双门禁脚本与场景源码零耦合（仅依赖 Pillow + numpy + UE CLI）。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd>新增 <code>UWork3PerfGateSubsystem</code>（<code>-Work3DualGate</code> / 运行时 CVar <code>r.Work3.PerfTier</code>）与独立 <code>run_dual_gate.py</code>，自动采集 4 档 × 6 机位截图、VRAM 与 Graphics 队列 <code>ProfileGPU</code> 表；同时在 <code>ShowcaseCam_06</code> 构造 15 盏重叠投影暖光源对照 <b>传统 VSM vs UE 5.9 MegaLights</b>，并通过 <code>SetVisualizeVirtualShadowMap</code> 验证 WPO 距离剔除对 VSM 缓存页的收益。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>相对未优化基线 <span class="n">40.99 ms (24 FPS)</span>，<b>High 档</b>降至 <span class="n">11.95 ms (84 FPS, <b>-70.8%</b>, 335 MB)</span>；<b>Mid 档</b> <span class="n">9.35 ms (107 FPS, <b>-77.2%</b>, SSIM 0.801)</span>；<b>Low 档</b> <span class="n">7.05 ms (142 FPS, <b>-82.8%</b>, 150 MB)</span>。15 光源压测下 <b>MegaLights</b> 耗时 <span class="n">26.40 → 19.76 ms (-25.1% / -6.63 ms)</span>，<code>ShadowDepths</code> 降 <span class="n">70.6%</span>，<code>SSIM 0.798 / PSNR 22.70 dB</code>；VSM 缓存页优化 <code>ShadowDepths</code> <span class="n">1.528 → 1.329 ms (-13.0%)</span>。双门禁总计 <b>7 PASS / 1 WARN</b>（<code>G8 TacticalScanPass = 0.142 ms</code>）。</dd></div>
+            <div class="spec-row"><dt>剖析</dt><dd>UE 5.9 <code>ProfileGPU</code> 将 AsyncCompute 与 Graphics 队列拆分为独立表格打印，脚本通过选取最大 <code>&lt;root&gt;</code> 表精准分离出真实 Graphics 主 pass（如 <code>MegaLights 4.681 ms</code>），消除漏计误差。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>双门禁 <code>G6 Low SSIM 0.498 WARN</code> 为预期物理边界：Low 档关闭 Lumen GI 与体积雾后暗部对比度变化明显。将告警阈值诚实保留在报告里，比强行放宽门禁更符合工程实践。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 工程底座（毕设） ================= -->
 <section class="section feature" id="feature">
   <div class="wrap">
     <div class="feature-head reveal">
-      <span class="kicker">毕业设计 · 主案例 / Graduation Project</span>
+      <span class="kicker">大型 C++ 工程与工具链底座 / Graduation Project</span>
       <h2>宿舍火灾灭火<br><span>实训仿真系统</span></h2>
       <p>
-        把宿舍消防训练做成一套可反复运行、可自动评分、可量化验收的 UE5 交互仿真系统。从新手分步高亮语音教程、3D 空间距离指引、拉响警报、切断电源、双手取瓶、三态判灭与火险灼烧，
+        作为上述渲染专题之外的大型客户端工程底座：把宿舍消防训练做成一套可反复运行、可自动评分、可量化验收的 UE5 交互仿真系统。从新手分步高亮语音教程、3D 空间距离指引、拉响警报、切断电源、双手取瓶、三态判灭与火险灼烧，
         到湿毛巾捂口鼻 + 低姿弯腰撤离（总减烟 89%）、空气墙防呆、1-DOF 弹簧推门与 10 项语音逐条复盘，全程由 C++ 内核驱动；界面只渲染状态、不读世界。
       </p>
       <div class="feature-meta">
-        <span>DormCampus</span><span>UE 5.4</span><span>独立全栈</span><span>2026.09 – 至今</span>
+        <span>DormCampus</span><span>UE 5.4</span><span>独立全栈</span><span>2026.09 – 2026.12</span>
       </div>
     </div>
 
     <div class="video-wrap reveal">
-      <!-- 演示视频接入：把 demo.mp4 放进 assets/，用下面这段替换整个 .player 容器（连同下方 .video-chips）
-      <video class="video-slot" controls preload="metadata" poster="assets/scene-fire-clean.jpg">
-        <source src="assets/demo.mp4" type="video/mp4">
-      </video>
-      -->
       <div class="player" id="player" tabindex="0" aria-roledescription="轮播" aria-label="训练流程实拍：左右方向键切换，空格暂停">
         <div class="player-stage">
           <img class="pf is-on" src="assets/flow-01-menu.jpg" width="1600" height="900" alt="新版主菜单" data-k="SHELL / 01" data-t="主菜单 · 新手教程门控与系统设置" data-d="首次进系统需先完成分步高亮交互教程才解锁「情景选择」；新增「系统设置」入口与键帽导览条。">
@@ -878,6 +1106,7 @@ video.video-slot{object-fit:cover;background:#000}
         <button type="button" data-go="6"><b>04</b>湿巾低姿撤离</button>
         <button type="button" data-go="8"><b>05</b>设置与十项复盘</button>
       </div>
+      <p class="render-note">注：为控制整站加载体积 ≤ 35 MB（当前 19.2 MB），原 3′43″ 完整实训录屏已外迁备份，站内仅直出首屏 54s 渲染综合主片，此处保留 11 帧全流程交互播放器。</p>
     </div>
 
     <div class="feature-stats reveal">
@@ -982,8 +1211,8 @@ video.video-slot{object-fit:cover;background:#000}
 <section class="section" id="cases">
   <div class="wrap">
     <div class="sec-head">
-      <h2>支撑案例<small>Supporting Cases / 管线 · 渲染 · 验收</small></h2>
-      <p class="sec-aside">主案例之外的五项支撑证据：程序化建模、Lightmap UV、12 机位验收、界面体系重构，以及一个在研的 Shader 位。</p>
+      <h2>管线与工程佐证<small>Pipeline Evidence / 建模 · Lightmap UV · 验收演进 · UI 体系</small></h2>
+      <p class="sec-aside">支撑大型 UE5 项目的四项工程化证据：程序化建模、Lightmap UV1 修复、早期 12 机位画质验收（已演进为上方 WORK 03 双门禁），以及纯 C++ UMG 重构。</p>
     </div>
 
     <!-- ===== 案例 01 ===== -->
@@ -1102,7 +1331,7 @@ video.video-slot{object-fit:cover;background:#000}
             <div class="spec-row"><dt>约束</dt><dd>验收结果必须能写进交接文档；不能依赖显示器与观察者的主观判断；每轮成本要压到可承受。</dd></div>
             <div class="spec-row"><dt>方案</dt><dd>12 个固定机位相机 + 自动渲染 + 直方图统计，把主观判断拆成三条判据：过曝（亮度 &gt;250 占比 <span class="n">≤0.12%</span>）、死黑（&lt;8 占比 <span class="n">≤3.41%</span>）、色偏（b−r 通道差，按该层有无点光分层看）。</dd></div>
             <div class="spec-row"><dt>结果</dt><dd>「这版好像偏蓝」变成「4F/5F 的 b−r <span class="n">= 48–49</span>，1F/2F <span class="n">= 23–33</span>，差异来自点光分布」；每轮产出 12 张图 + 统计 JSON，可逐版对比。</dd></div>
-            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>目前只验「画质」，还没验「性能」。下一步在同一套机位上加跑 <span class="n">stat gpu</span> / <span class="n">ProfileGPU</span>，升级成画质 + 性能双验收——这才是 TA 岗位的真实职责。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>此为 2026.11 阶段的纯画质验收基线；现已在 <b>WORK 03（UE 5.9 雨巷专题）</b>升级为「直方图 + SSIM/PSNR × <code>ProfileGPU</code> Pass 耗时 × VRAM」自动化双门禁闭环。</dd></div>
           </dl>
         </div>
       </div>
@@ -1167,48 +1396,6 @@ video.video-slot{object-fit:cover;background:#000}
       </div>
     </article>
 
-    <!-- ===== 案例 05 ===== -->
-    <article class="case" id="case-05">
-      <div class="case-head">
-        <div class="case-no">CASE<b>05</b></div>
-        <div class="case-title">
-          <h3>Shader 实验：Dissolve 与 Triplanar</h3>
-          <p class="case-sub">材质节点 → 等价 HLSL → 代价评估 / 渲染向</p>
-        </div>
-        <div class="case-tags">
-          <span class="tag tag--prog">在研 · 未成稿</span>
-          <span class="tag">2026.12 –</span>
-        </div>
-      </div>
-      <div class="case-body">
-        <div class="case-media">
-          <div class="wip">
-            <div class="wip-head"><span class="dot" style="background:var(--red);box-shadow:0 0 12px rgba(217,106,82,.6)"></span>IN PROGRESS</div>
-            <div class="wip-list">
-              <div class="wip-item">
-                <span class="wip-k">D-01</span>
-                <p><b>Dissolve + 边缘发光</b>：噪声采样 → <span class="mono">step</span> 阈值 → <span class="mono">clip</span> 丢弃 → Fresnel 边缘。要讲清 alpha test 与半透明排序的取舍。</p>
-              </div>
-              <div class="wip-item">
-                <span class="wip-k">D-02</span>
-                <p><b>Triplanar 三平面映射</b>：解决程序化建筑未展 UV 的贴图拉伸，说清三轴混合权重与三倍采样的代价。</p>
-              </div>
-              <div class="wip-item">
-                <span class="wip-k">OUT</span>
-                <p>每个交付：节点截图 + 等价 HLSL 片段 + 指令数 + 移动端可用性判断。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="case-text">
-          <dl class="spec">
-            <div class="spec-row"><dt>为什么单列</dt><dd>渲染向 TA 的第一道筛子就是 Shader。前面的案例证明我会「解决问题」，但还不能证明我会「写着色器」，所以把它单独挂出来，不混进已完成的案例里充数。</dd></div>
-            <div class="spec-row"><dt>当前状态</dt><dd>进行中。到本文更新时（2026.12）尚无成稿，因此这里只写计划与判据，不放效果图。</dd></div>
-            <div class="spec-row spec-row--review"><dt>验收标准</dt><dd>能对着一个 shader 讲清「解决什么问题、代价是什么、什么情况下不该用」；只会连线说不出代价的，一律算没做完。</dd></div>
-          </dl>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -1221,20 +1408,20 @@ video.video-slot{object-fit:cover;background:#000}
     </div>
     <div class="skills reveal">
       <div class="skill">
-        <h3>引擎与交互<span>Engine &amp; Interaction</span></h3>
-        <p>UE 5.4：<em>C++</em> / 纯 C++ UMG（设计令牌 + 组件库 + 页面路由 + 5 轨设置面板）/ Subsystem / Enhanced Input / Niagara / 第一人称双手骨骼状态机 / 64 路分轨语音音效 / 1-DOF 物理推门 / 自动化测试框架；6 万行级代码架构与状态层—表现层解耦实践。</p>
+        <h3>渲染管线与着色器<span>Rendering &amp; Shader</span></h3>
+        <p>UE 5.9：<em>FSceneViewExtension</em> / <em>RDG</em> / GlobalShader (<em>.usf</em> HLSL)、<em>Substrate</em> Blendable GBuffer、Triplanar 三平面与 HeightBlend 湿润材质函数、<code>CustomStencil</code> 分层描边、TSR 动态分辨率视口适配、<em>MegaLights</em> 与 VSM 缓存页优化、<code>EMaterialQualityLevel</code> 分档降阶。</p>
       </div>
       <div class="skill">
-        <h3>三维与渲染<span>3D &amp; Rendering</span></h3>
-        <p>Blender Python 无头批量建模（<em>bpy</em> / Cycles / EEVEE）、<em>xatlas</em> Lightmap UV1 重打包、Lightmass 烘焙与光照诊断、体积雾能见度建模；可流畅阅读 UE5 C++ / Shader 源码。</p>
+        <h3>性能剖析与自动化<span>Profiling &amp; QA</span></h3>
+        <p><em>ProfileGPU</em>（Graphics / AsyncCompute 队列解析）、<code>-d3ddebug</code> PSO 排错、<em>CsvProfile</em> / stat gpu、VRAM 流送池管控；Python 零耦合双门禁脚本（直方图 + <em>SSIM/PSNR</em> × GPU Pass 耗时）、Blender 无头管线与 <em>xatlas</em> 栅格检测。</p>
       </div>
       <div class="skill">
-        <h3>性能与工具<span>Profiling &amp; Tools</span></h3>
-        <p><em>CsvProfile</em> / stat gpu / stat unit 性能剖析、DrawCall 与 PSO 排查、Python 自动化脚本（资产审计 / 栅格检测 / PDF 排版）、PowerShell、Git、UAT Cook 打包。</p>
+        <h3>引擎与客户端工程<span>Engine &amp; Systems</span></h3>
+        <p>UE 5.4 / 5.9：<em>74,597 行</em> C++/HLSL（毕设 62,945 + 渲染专题 11,652）、Subsystem 架构、纯 C++ UMG 设计令牌与组件库、Niagara、HISM 植被 WPO 交互、64 路分轨音频、195 项自动化测试框架、UAT Cook 打包。</p>
       </div>
       <div class="skill">
-        <h3>媒体与设计<span>Media &amp; Design</span></h3>
-        <p>Premiere Pro / 剪映（剪辑、字幕、调色）、After Effects 合成、<em>HTML/CSS + FFmpeg</em> 程序化成片；Photoshop / Figma（UI 与版式）。</p>
+        <h3>程序化与成片工具<span>Pipeline &amp; Media</span></h3>
+        <p>Blender Python（<em>bpy</em>）、PowerShell、Git；<em>Python (Pillow/numpy) + FFmpeg</em> 2-pass 程序化剪辑压制与音画合成（本页 54s 综合主片即由自研管线录制剪辑）。</p>
       </div>
     </div>
   </div>
@@ -1282,20 +1469,20 @@ video.video-slot{object-fit:cover;background:#000}
     </div>
     <div class="deliver reveal">
       <div class="d-card">
-        <div class="d-top"><h3>UE5 实机包</h3><span class="d-ico">BUILD</span></div>
-        <p>可运行打包程序<br>UAT Cook · PSO 缓存</p>
+        <div class="d-top"><h3>54s 综合主片</h3><span class="d-ico">0′54″</span></div>
+        <p>1920×1080 · 24fps · 12.7 MB<br>UE 5.9 实机录制 · 含环境音</p>
       </div>
       <div class="d-card">
-        <div class="d-top"><h3>演示片</h3><span class="d-ico">2′11″</span></div>
-        <p>1920×1080 · 30 fps<br>PIE 实机录屏 + 数据对比卡</p>
+        <div class="d-top"><h3>RDG 渲染插件</h3><span class="d-ico">C++/.usf</span></div>
+        <p>TacticalScanPass 独立插件<br>零第三方资产 · 双端编译</p>
       </div>
       <div class="d-card">
-        <div class="d-top"><h3>作品展示</h3><span class="d-ico">5 P</span></div>
-        <p>PDF · 按岗位定制<br>版式与本站同源</p>
+        <div class="d-top"><h3>双门禁脚本</h3><span class="d-ico">PYTHON</span></div>
+        <p>run_dual_gate.py<br>画质 SSIM × ProfileGPU 报表</p>
       </div>
       <div class="d-card">
-        <div class="d-top"><h3>技术卷宗</h3><span class="d-ico">21 P</span></div>
-        <p>54 图证据链<br>从需求到验收的完整记录</p>
+        <div class="d-top"><h3>毕设实机与卷宗</h3><span class="d-ico">BUILD / 21P</span></div>
+        <p>UE 5.4 打包程序 + 技术卷宗<br>可随邮件附送或现场演示</p>
       </div>
     </div>
     <p class="deliver-note">以上材料可随邮件附送或面试现场演示；代码与工程记录可按需提供。</p>
@@ -1321,7 +1508,7 @@ video.video-slot{object-fit:cover;background:#000}
         <ul>
           <li><i>01</i><span>邮件最好附上岗位 JD，我会按 JD 调整作品展示的侧重点。</span></li>
           <li><i>02</i><span>面试可现场跑 UE5 实机包，或按需提供工程与源码记录。</span></li>
-          <li><i>03</i><span>本站数字均对齐工作区实测记录（2026-12-07 口径：62,945 行 C++ · 195 项自动化 0 失败），可复验。</span></li>
+          <li><i>03</i><span>本站渲染数据取自本地 RTX 4060 Laptop（UE 5.9.0）实测 JSON，毕设数据对齐 2026-12-07 口径（62,945 行 C++ · 195 项测试 0 失败），均可复验。</span></li>
         </ul>
       </aside>
     </div>
@@ -1333,10 +1520,10 @@ video.video-slot{object-fit:cover;background:#000}
 <footer class="footer">
   <div class="wrap footer-in">
     <p>
-      数据口径：所有数字取自工作区实测记录（STATUS.md / 自动化报告），并非简历转述；<br>
-      Blender 对象数与 UE Actor 数为两个口径，已分别标注。本站图片为 UE 5.4 实机渲染与 PIE 录屏截帧；代码行数为非空行口径。
+      数据口径：UE 5.9 渲染专题数据直接取自 RTX 4060 Laptop 实测 JSON（<code>work2_ab_metrics.json</code> / <code>dual_gate_report.json</code> / <code>shader_metrics_after.json</code>）；<br>
+      毕设底座数据对齐 STATUS.md（非空行口径：DormCampus 62,945 + UE 5.9 Work1 11,652 = 74,597 行）。
     </p>
-    <span class="f-mark">黄健 · 技术美术作品集 · 2026.12</span>
+    <span class="f-mark">黄健 · 渲染向技术美术作品集 · 2026.12</span>
   </div>
 </footer>
 
@@ -1514,12 +1701,39 @@ video.video-slot{object-fit:cover;background:#000}
     raf = requestAnimationFrame(tick);
   }
 
-  /* ---------- 改前 / 改后 对照 ---------- */
-  var cmp = $('#compare');
-  if (cmp) {
-    var range = $('input', cmp);
-    range.addEventListener('input', function(){ cmp.style.setProperty('--pos', range.value + '%'); });
+  /* ---------- 首屏主片与章节跳转 ---------- */
+  var heroVid = $('#heroReelVideo'), reelBtns = $$('#reelChapters button'), playHeroBtn = $('#playHeroReelBtn');
+  if (heroVid && reelBtns.length) {
+    function syncChapterBtn(t){
+      var active = reelBtns[0];
+      reelBtns.forEach(function(b){ if (t >= parseFloat(b.getAttribute('data-seek'))) active = b; });
+      reelBtns.forEach(function(b){ b.classList.toggle('is-on', b === active); });
+    }
+    reelBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var sec = parseFloat(btn.getAttribute('data-seek')) || 0;
+        try { heroVid.currentTime = sec; } catch(err) {}
+        syncChapterBtn(sec);
+        var pr = heroVid.play();
+        if (pr && pr.catch) pr.catch(function(){});
+      });
+    });
+    heroVid.addEventListener('timeupdate', function(){ syncChapterBtn(heroVid.currentTime); });
+    if (playHeroBtn) {
+      playHeroBtn.addEventListener('click', function(){
+        heroVid.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        var pr = heroVid.play();
+        if (pr && pr.catch) pr.catch(function(){});
+      });
+    }
   }
+
+  /* ---------- 改前 / 改后 对照滑块（支持全站多组） ---------- */
+  $$('.compare').forEach(function(c){
+    var r = $('input', c);
+    if (!r) return;
+    r.addEventListener('input', function(){ c.style.setProperty('--pos', r.value + '%'); });
+  });
 
   /* ---------- 灯箱 ---------- */
   var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
