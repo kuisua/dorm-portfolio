@@ -853,8 +853,66 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
 .pager-next{justify-self:end;text-align:right}
 .pager-spacer{display:block}
 
+/* ---------------- 作业栏（独立模块） ---------------- */
+.hw-section{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.hw-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  padding-bottom:12px;border-bottom:1px solid var(--line-strong);margin-bottom:16px;
+}
+.hw-head h3{
+  font-family:var(--serif);font-size:clamp(19px,2vw,23px);font-weight:700;letter-spacing:.02em;line-height:1.2;color:var(--ink);
+}
+.hw-head h3 small{
+  display:inline-block;margin-left:10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:var(--teal);font-weight:400;text-transform:uppercase;vertical-align:middle;
+}
+.hw-head p{font-size:12px;color:var(--dim);line-height:1.5}
+.hw-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hw-card{display:flex;flex-direction:column}
+.hw-card .hub-thumb{aspect-ratio:16/9}
+.hw-play-pill{
+  position:absolute;right:12px;bottom:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink);
+  background:rgba(7,11,14,.84);border:1px solid rgba(69,199,184,.55);
+}
+.hw-play-pill::before{
+  content:"";width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid var(--teal);
+}
+.hw-play-pill--img::before{display:none}
+.hw-img-stack{display:flex;flex-direction:column;gap:16px}
+.hw-img-stack .plate img{cursor:zoom-in}
+.hw-card .hub-body{padding:16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}
+.hw-panel{display:none}
+.hw-panel.is-active{display:block;animation:viewIn .22s ease both}
+.hw-video-layout{
+  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(280px,.58fr);gap:24px;align-items:start;margin-top:22px;
+}
+.hw-video-layout .plate video{object-fit:contain;background:#05080A}
+.hw-meta-card{
+  border:1px solid var(--line);background:var(--panel);padding:20px 22px;position:relative;
+}
+.hw-meta-card::before,.hw-meta-card::after{
+  content:"";position:absolute;width:10px;height:10px;border:1px solid var(--teal);opacity:.4;pointer-events:none;
+}
+.hw-meta-card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.hw-meta-card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.hw-meta-card h2{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.35;color:var(--ink);margin-top:8px}
+.hw-meta-card .hw-desc{font-size:13px;line-height:1.75;color:var(--ink-soft);margin-top:12px}
+.hw-meta-card .spec-list{margin-top:16px;border-top:1px solid var(--line)}
+.hw-meta-card .spec-row{grid-template-columns:68px minmax(0,1fr);gap:10px;padding:9px 0}
+.hw-meta-card .spec-row dd{font-size:12px;overflow-wrap:anywhere}
+.hw-meta-card .spec-row:last-child{border-bottom:0}
+.hw-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hw-tags span{
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink-soft);
+  border:1px solid var(--line);padding:3px 8px;background:rgba(255,255,255,.025);
+}
+
 /* 响应式 */
 @media (max-width:1080px){
+  .hw-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hw-video-layout{grid-template-columns:1fr}
   .hub-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hub-grid-2{grid-template-columns:1fr}
   .hub-stack{grid-template-rows:auto auto}
@@ -881,6 +939,8 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
   .fstat:nth-child(2n){border-right:0}
 }
 @media (max-width:720px){
+  .hw-head h3 small{display:block;margin-left:0;margin-top:5px}
+  .hw-list{grid-template-columns:minmax(0,1fr)}
   .hub-grid-3{grid-template-columns:minmax(0,1fr)}
   .hub-feature-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hub-pipe-top{grid-template-columns:1fr}
@@ -990,6 +1050,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
       <a href="#/work/01" data-nav="render">渲染专题</a>
       <a href="#/dorm" data-nav="dorm">工程底座</a>
       <a href="#/pipeline" data-nav="pipeline">管线佐证</a>
+      <a href="#/homework" data-nav="homework">作业</a>
       <a href="#/about" data-nav="about">关于与联系</a>
     </nav>
   </div>
@@ -1198,6 +1259,95 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
               <span>54s 主片 &amp; 开源仓</span>
             </div>
             <div class="hub-foot"><span>查看完整说明与联系详情</span><span class="arr">→</span></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 独立作业栏 -->
+      <div class="hw-section" id="home-homework" aria-labelledby="hwSectionTitle">
+        <div class="hw-head">
+          <h3 id="hwSectionTitle">作业栏<small>Homework / 独立栏目 · 持续归档</small></h3>
+          <p>单独归档课程与阶段性练习实录，与主线渲染专题及毕业设计分开展示。</p>
+        </div>
+        <div class="hw-list">
+          <a class="hub-card hw-card" href="#/homework/01">
+            <div class="hub-thumb">
+              <img src="assets/hw-01-poster.jpg" loading="lazy" alt="作业 1：UE5 第三人称关卡跑动与蓝色物理方块交互实录封面" width="1600" height="900">
+              <span class="hub-no">HOMEWORK 01</span>
+              <span class="hub-badge">UE5 · 实机录像</span>
+              <span class="hw-play-pill">0′09″ · 60fps</span>
+            </div>
+            <div class="hub-body">
+              <h3>作业 1：UE5 第三人称场景漫游与基础交互</h3>
+              <p>录制于 2026-12-28 的 UE5 <code>ThirdPersonMap</code> 实机运行片段：展示第三人称角色在关卡中的移动跑动、斜坡平台跃升以及与蓝色物理方块的碰撞交互。</p>
+              <div class="hub-stats">
+                <span><b>1920×1080</b></span>
+                <span><b>60</b> fps</span>
+                <span>时长 <b>8.97s</b></span>
+                <span>H.264 · <b>4.86 MB</b></span>
+              </div>
+              <div class="hub-foot"><span>进入作业详情页播放视频</span><span class="arr">→</span></div>
+            </div>
+          </a>
+
+          <a class="hub-card hw-card" href="#/homework/02">
+            <div class="hub-thumb">
+              <img src="assets/hw-02-poster.jpg" loading="lazy" alt="作业 2：UE5 拾取橙色雕像切换动物形态跳跃实录封面" width="1600" height="900">
+              <span class="hub-no">HOMEWORK 02</span>
+              <span class="hub-badge">UE5 · 变形交互</span>
+              <span class="hw-play-pill">0′13″ · 60fps</span>
+            </div>
+            <div class="hub-body">
+              <h3>作业 2：UE5 角色形态切换与跳跃交互</h3>
+              <p>录制于 2026-12-28 的 UE5 <code>ThirdPersonMap</code> 实机片段：从默认人形角色出发，触碰橙色高亮雕像后依次切换为多种动物形态（犬科、鹿、猪）并完成平台奔跑与跳跃。</p>
+              <div class="hub-stats">
+                <span><b>1920×1080</b></span>
+                <span><b>60</b> fps</span>
+                <span>时长 <b>12.70s</b></span>
+                <span>H.264 · <b>5.71 MB</b></span>
+              </div>
+              <div class="hub-foot"><span>进入作业详情页播放视频</span><span class="arr">→</span></div>
+            </div>
+          </a>
+
+          <a class="hub-card hw-card" href="#/homework/03">
+            <div class="hub-thumb">
+              <img src="assets/hw-03-exploded.jpg" loading="lazy" alt="作业 3：UE5 C02 关卡「狂徒」步枪 13 部件爆炸拆解视图" width="1600" height="900">
+              <span class="hub-no">HOMEWORK 03</span>
+              <span class="hub-badge">UE5 · 蓝图拆解</span>
+              <span class="hw-play-pill hw-play-pill--img">2 张截图</span>
+            </div>
+            <div class="hub-body">
+              <h3>作业 3：UE5 步枪「狂徒」部件拆解与蓝图</h3>
+              <p>UE5 关卡 <code>C02</code> 中的步枪爆炸拆解与资产工程结构：涵盖枪管、机匣、弹匣、护木、枪托等 13 个独立静态网格体及对应部件蓝图，含 <code>BP_GM</code>/<code>BP_KT</code>/<code>BP_Pawn</code>/<code>BP_PC</code> 与 <code>M_Overlay</code>。</p>
+              <div class="hub-stats">
+                <span><b>13</b> 部件蓝图</span>
+                <span><b>33</b> 项资产</span>
+                <span><b>17</b> Actor</span>
+                <span>2 张实机图</span>
+              </div>
+              <div class="hub-foot"><span>查看高清拆解与资产截图</span><span class="arr">→</span></div>
+            </div>
+          </a>
+
+          <a class="hub-card hw-card" href="#/homework/04">
+            <div class="hub-thumb">
+              <img src="assets/hw-04-bp.jpg" loading="lazy" alt="作业 4：UE5 C04 工程极氪 BP_Zeekr 蓝图视口与汽车材质预览" width="1600" height="900">
+              <span class="hub-no">HOMEWORK 04</span>
+              <span class="hub-badge">UE5 · 车辆材质</span>
+              <span class="hw-play-pill hw-play-pill--img">2 张截图</span>
+            </div>
+            <div class="hub-body">
+              <h3>作业 4：UE5 极氪（Zeekr 001）蓝图与材质展示</h3>
+              <p>UE5 工程 <code>C04</code> 中的整车蓝图装配、多灯打光与车漆材质资产：包含 <code>BP_Zeekr</code>、<code>BP_Camera</code>、<code>UMG_UI</code>、<code>MPC</code> 参数集及 <code>carpaint</code> / <code>M_ChangePaint</code> / <code>clearglass</code> / <code>chrome</code> 等多套材质。</p>
+              <div class="hub-stats">
+                <span><b>55</b> 项资产</span>
+                <span><b>7</b> Actor</span>
+                <span>MPC + <b>UMG_UI</b></span>
+                <span>2 张实机图</span>
+              </div>
+              <div class="hub-foot"><span>查看高清蓝图与资产截图</span><span class="arr">→</span></div>
+            </div>
           </a>
         </div>
       </div>
@@ -1865,12 +2015,164 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     <nav class="view-pager" aria-label="专题翻页">
       <a class="pager-link pager-prev" href="#/dorm"><span>←</span><div><small>上一模块 · 工程底座</small><span>UE 5.4 宿舍消防实训毕设</span></div></a>
       <a class="pager-link pager-home" href="#/">返回主页</a>
+      <a class="pager-link pager-next" href="#/homework"><div><small>下一模块 · 作业栏</small><span>作业 01–04 · 实录与展示</span></div><span>→</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= 视图 7：作业栏（独立栏目） ================= -->
+<section class="view view-detail" id="view-homework" data-view="homework" hidden>
+  <div class="wrap">
+    <div class="view-bar">
+      <div class="view-bar-left">
+        <a class="back-btn" href="#/">← 返回主页</a>
+        <span class="crumb">主页 / 作业栏 / <b id="hwCrumb">作业 01</b></span>
+      </div>
+      <div class="sub-tabs" id="hwTabs" role="tablist" aria-label="作业切换">
+        <a href="#/homework/01" data-hw="01" role="tab" aria-selected="true" class="is-active">作业 01 场景漫游与交互</a>
+        <a href="#/homework/02" data-hw="02" role="tab" aria-selected="false">作业 02 角色形态切换</a>
+        <a href="#/homework/03" data-hw="03" role="tab" aria-selected="false">作业 03 步枪部件拆解</a>
+        <a href="#/homework/04" data-hw="04" role="tab" aria-selected="false">作业 04 车辆蓝图与材质</a>
+      </div>
+    </div>
+
+    <div class="hw-panel is-active" data-hw-panel="01">
+      <div class="hw-video-layout">
+        <figure class="plate">
+          <video id="hwVideo01" controls playsinline preload="metadata" poster="assets/hw-01-poster.jpg">
+            <source src="assets/hw-01.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>作业 1 · UE5 ThirdPersonMap 实机演示录像</b><span>1920×1080 · 60fps · 0′09″ · 4.86 MB · H.264</span></figcaption>
+        </figure>
+        <aside class="hw-meta-card">
+          <span class="hub-kicker">HOMEWORK 01 · 2026.12.28</span>
+          <h2>作业 1：UE5 第三人称场景漫游与基础交互</h2>
+          <p class="hw-desc">Unreal Engine 5 编辑器 PIE 运行实录。视频展示了第三人称角色在 <code>ThirdPersonMap</code> 关卡中移动跑动、跃上斜坡平台，并与蓝色物理方块发生碰撞交互的过程。</p>
+          <div class="hw-tags">
+            <span>UE5 PIE</span>
+            <span>ThirdPersonMap</span>
+            <span>物理方块交互</span>
+            <span>H.264 +faststart</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>原始文件</dt><dd><code>Unreal_Engine_5_2026.12.28_-_14.22.50.01.mp4</code></dd></div>
+            <div class="spec-row"><dt>录制时间</dt><dd>2026-12-28 14:22</dd></div>
+            <div class="spec-row"><dt>分辨率</dt><dd>1920 × 1080 (16:9)</dd></div>
+            <div class="spec-row"><dt>帧率时长</dt><dd>60 fps · 8.97 s</dd></div>
+            <div class="spec-row"><dt>编码封装</dt><dd>由 AV1 转码为 H.264 / yuv420p（<code>+faststart</code>）</dd></div>
+            <div class="spec-row"><dt>文件体积</dt><dd>4.86 MB（原片 13.42 MB）</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <div class="hw-panel" data-hw-panel="02">
+      <div class="hw-video-layout">
+        <figure class="plate">
+          <video id="hwVideo02" controls playsinline preload="metadata" poster="assets/hw-02-poster.jpg">
+            <source src="assets/hw-02.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>作业 2 · UE5 角色形态切换与跳跃交互实录</b><span>1920×1080 · 60fps · 0′13″ · 5.71 MB · H.264</span></figcaption>
+        </figure>
+        <aside class="hw-meta-card">
+          <span class="hub-kicker">HOMEWORK 02 · 2026.12.28</span>
+          <h2>作业 2：UE5 角色形态切换与跳跃交互</h2>
+          <p class="hw-desc">Unreal Engine 5 编辑器 PIE 运行实录。视频展示了角色从 <code>ThirdPersonMap</code> 默认人形出发，触发场景内橙色高亮雕像后依次切换为多种动物形态（犬科、鹿、猪），并在高台与斜坡间奔跑、跳跃的连续交互过程。</p>
+          <div class="hw-tags">
+            <span>UE5 PIE</span>
+            <span>形态切换</span>
+            <span>触发雕像</span>
+            <span>H.264 +faststart</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>原始文件</dt><dd><code>Unreal_Engine_5_2026.12.28_-_14.24.23.02.mp4</code></dd></div>
+            <div class="spec-row"><dt>录制时间</dt><dd>2026-12-28 14:24</dd></div>
+            <div class="spec-row"><dt>分辨率</dt><dd>1920 × 1080 (16:9)</dd></div>
+            <div class="spec-row"><dt>帧率时长</dt><dd>60 fps · 12.70 s</dd></div>
+            <div class="spec-row"><dt>编码封装</dt><dd>由 AV1 转码为 H.264 / yuv420p（<code>+faststart</code>）</dd></div>
+            <div class="spec-row"><dt>文件体积</dt><dd>5.71 MB（原片 18.21 MB）</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <div class="hw-panel" data-hw-panel="03">
+      <div class="hw-video-layout">
+        <div class="hw-img-stack">
+          <figure class="plate">
+            <img class="zoomable" src="assets/hw-03-exploded.jpg" alt="作业 3：UE5 C02 关卡「狂徒」步枪 13 部件爆炸拆解视图与大纲细节面板" loading="lazy">
+            <figcaption><b>图 1 · C02 关卡爆炸拆解视图与 BP_机匣3 层级细节</b><span>点击放大查看 · 大纲 17 Actor</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <img class="zoomable" src="assets/hw-03-assets.jpg" alt="作业 3：UE5 C02 工程内容浏览器 33 项蓝图、材质与静态网格体资产" loading="lazy">
+            <figcaption><b>图 2 · 内容浏览器 C02 目录资产一览（33 项）</b><span>点击放大查看 · 蓝图 / 网格体 / M_Overlay</span></figcaption>
+          </figure>
+        </div>
+        <aside class="hw-meta-card">
+          <span class="hub-kicker">HOMEWORK 03 · 2026.12.28</span>
+          <h2>作业 3：UE5 步枪「狂徒」部件拆解与蓝图结构</h2>
+          <p class="hw-desc">展示 UE5 <code>C02</code> 关卡中的武器爆炸拆解布局与工程资产组织：将「狂徒」步枪拆分为 13 个独立静态网格体与对应部件蓝图，并通过场景层级（如 <code>BP_机匣3</code> 下挂载 <code>狂徒_机匣</code> / <code>狂徒_卡榫</code>）与配套核心蓝图进行管理。</p>
+          <div class="hw-tags">
+            <span>UE5 编辑器</span>
+            <span>爆炸拆解</span>
+            <span>13 部件蓝图</span>
+            <span>M_Overlay</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>关卡工程</dt><dd><code>C02</code>（世界大纲 17 个 Actor）</dd></div>
+            <div class="spec-row"><dt>内容目录</dt><dd>共 33 项资产 + <code>Texture</code> 文件夹</dd></div>
+            <div class="spec-row"><dt>核心蓝图</dt><dd><code>BP_GM</code> / <code>BP_KT</code> / <code>BP_Pawn</code> / <code>BP_PC</code></dd></div>
+            <div class="spec-row"><dt>部件蓝图</dt><dd>13 个：制退器、卡榫、复进簧、弹匣、扳机、护木、握把、机匣、枪托、枪机、枪管、照门、防尘盖</dd></div>
+            <div class="spec-row"><dt>网格材质</dt><dd>13 个 <code>狂徒_*</code> 静态网格体 + <code>M_Overlay</code> 材质</dd></div>
+            <div class="spec-row"><dt>提交形式</dt><dd>2 张 UE5 编辑器高清截图（支持点击灯箱放大）</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <div class="hw-panel" data-hw-panel="04">
+      <div class="hw-video-layout">
+        <div class="hw-img-stack">
+          <figure class="plate">
+            <img class="zoomable" src="assets/hw-04-bp.jpg" alt="作业 4：UE5 BP_Zeekr 蓝图编辑器视口与极氪 001 2025 组件树" loading="lazy">
+            <figcaption><b>图 1 · BP_Zeekr 蓝图视口与组件层级（Zeekr 001 2025）</b><span>点击放大查看 · 父类 Actor</span></figcaption>
+          </figure>
+          <figure class="plate">
+            <img class="zoomable" src="assets/hw-04-assets.jpg" alt="作业 4：UE5 C04 工程关卡灯光与内容浏览器 55 项车漆、玻璃、金属材质资产" loading="lazy">
+            <figcaption><b>图 2 · C04 关卡打光与内容浏览器资产一览（55 项）</b><span>点击放大查看 · 材质 / 贴图 / MPC / UMG_UI</span></figcaption>
+          </figure>
+        </div>
+        <aside class="hw-meta-card">
+          <span class="hub-kicker">HOMEWORK 04 · 2026.12.28</span>
+          <h2>作业 4：UE5 极氪（Zeekr 001）蓝图与材质展示</h2>
+          <p class="hw-desc">展示 UE5 <code>C04</code> 工程中的整车蓝图装配、多灯打光与车漆材质体系：在 <code>BP_Zeekr</code> 下组织 <code>Zeekr_001_2025</code> 整车部件，并配套 <code>BP_Camera</code>、<code>UMG_UI</code> 与 <code>MPC</code> 材质参数集管理换漆及外观材质。</p>
+          <div class="hw-tags">
+            <span>UE5 编辑器</span>
+            <span>BP_Zeekr</span>
+            <span>M_ChangePaint</span>
+            <span>MPC + UMG_UI</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>关卡工程</dt><dd><code>C04</code>（世界大纲 7 个 Actor：<code>BP_Zeekr</code>、<code>DirectionalLight</code>、<code>PlayerStart</code>、4 盏 <code>PointLight</code>）</dd></div>
+            <div class="spec-row"><dt>内容目录</dt><dd>共 55 项资产 + <code>Input</code> 文件夹</dd></div>
+            <div class="spec-row"><dt>蓝图交互</dt><dd><code>BP_Zeekr</code>、<code>BP_Camera</code>、<code>UMG_UI</code>（控件蓝图）、<code>MPC</code>（材质参数集）</dd></div>
+            <div class="spec-row"><dt>核心材质</dt><dd><code>carpaint</code> / <code>carpaint2</code> / <code>M_ChangePaint</code> / <code>M_Overlay</code> / <code>clearglass</code> / <code>chrome</code> / <code>mattemetal</code> / <code>mirror</code> / <code>calipers</code> / <code>brakes2</code> / <code>fabric</code> / <code>gum</code> / <code>tire_mat1</code> 等</dd></div>
+            <div class="spec-row"><dt>贴图资产</dt><dd><code>Brakes_02_DM/NM</code>、<code>Tire_01_BM/DM</code>、<code>texture_pbr_20250901</code>（含 normal / roughness）等</dd></div>
+            <div class="spec-row"><dt>提交形式</dt><dd>2 张 UE5 编辑器高清截图（支持点击灯箱放大）</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <nav class="view-pager" aria-label="专题翻页">
+      <a class="pager-link pager-prev" href="#/pipeline"><span>←</span><div><small>上一模块 · 管线佐证</small><span>CASE 01–04 工程化证据</span></div></a>
+      <a class="pager-link pager-home" href="#/">返回主页</a>
       <a class="pager-link pager-next" href="#/about"><div><small>下一模块 · 关于与联系</small><span>能力 · 方法 · 交付 · 联系</span></div><span>→</span></a>
     </nav>
   </div>
 </section>
 
-<!-- ================= 视图 7：能力 · 方法 · 交付 · 联系 ================= -->
+<!-- ================= 视图 8：能力 · 方法 · 交付 · 联系 ================= -->
 <section class="view view-about" id="view-about" data-view="about" hidden>
   <div class="wrap">
     <div class="view-bar">
@@ -2001,7 +2303,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
 </section>
   <div class="wrap">
     <nav class="view-pager" aria-label="专题翻页">
-      <a class="pager-link pager-prev" href="#/pipeline"><span>←</span><div><small>上一模块 · 管线佐证</small><span>CASE 01–04 工程化证据</span></div></a>
+      <a class="pager-link pager-prev" href="#/homework"><span>←</span><div><small>上一模块 · 作业栏</small><span>作业 01–04 · 实录与展示</span></div></a>
       <a class="pager-link pager-home" href="#/">返回主页</a>
       <a class="pager-link pager-next" href="#/work/01"><div><small>回到核心渲染 · WORK 01</small><span>动态气象与 Substrate 材质</span></div><span>→</span></a>
     </nav>
@@ -2045,6 +2347,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     'work-03': 'WORK 03 GPU 剖析与 MegaLights · ' + BASE_TITLE,
     'dorm': '工程底座 · UE 5.4 宿舍消防实训毕设 · ' + BASE_TITLE,
     'pipeline': '管线与工程佐证 · ' + BASE_TITLE,
+    'homework': '作业栏 · ' + BASE_TITLE,
     'about': '能力 · 方法 · 交付 · 联系 · ' + BASE_TITLE
   };
   var NAV_FOR_VIEW = {
@@ -2054,6 +2357,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     'work-03': 'render',
     'dorm': 'dorm',
     'pipeline': 'pipeline',
+    'homework': 'homework',
     'about': 'about'
   };
 
@@ -2284,6 +2588,32 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     if (pipeCrumb) pipeCrumb.textContent = 'CASE ' + valid;
   }
 
+  /* ---------- 作业子视图切换 ---------- */
+  var hwTabs = $$('#hwTabs a');
+  var hwPanels = $$('.hw-panel');
+  var hwCrumb = $('#hwCrumb');
+  var hwView = $('#view-homework');
+  function pauseHomeworkVideos(){
+    if (!hwView) return;
+    $$('video', hwView).forEach(function(v){
+      if (!v.paused) { try { v.pause(); } catch(err) {} }
+    });
+  }
+  function setHomeworkItem(num){
+    var valid = hwPanels.some(function(p){ return p.getAttribute('data-hw-panel') === num; }) ? num : '01';
+    hwTabs.forEach(function(a){
+      var on = a.getAttribute('data-hw') === valid;
+      a.classList.toggle('is-active', on);
+      a.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    hwPanels.forEach(function(p){
+      var on = p.getAttribute('data-hw-panel') === valid;
+      p.classList.toggle('is-active', on);
+    });
+    if (hwCrumb) hwCrumb.textContent = '作业 ' + valid;
+    pauseHomeworkVideos();
+  }
+
   /* ---------- Hash 路由 ---------- */
   var views = $$('.view');
   var viewMap = {};
@@ -2291,20 +2621,24 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
 
   function parseRoute(rawHash){
     var h = (rawHash || '').trim();
-    if (!h || h === '#' || h === '#/' || h === '#top') return { view: 'home', scrollTo: null, pipeCase: '01' };
-    if (h === '#home-hub') return { view: 'home', scrollTo: '#home-hub', pipeCase: '01' };
-    if (h === '#/work/01' || h === '#render-works' || h === '#work-01') return { view: 'work-01', scrollTo: null, pipeCase: '01' };
-    if (h === '#/work/02' || h === '#work-02') return { view: 'work-02', scrollTo: null, pipeCase: '01' };
-    if (h === '#/work/03' || h === '#work-03') return { view: 'work-03', scrollTo: null, pipeCase: '01' };
-    if (h === '#/dorm' || h === '#feature') return { view: 'dorm', scrollTo: null, pipeCase: '01' };
-    if (h === '#/pipeline' || h === '#cases' || h === '#/pipeline/01' || h === '#case-01') return { view: 'pipeline', scrollTo: null, pipeCase: '01' };
-    if (h === '#/pipeline/02' || h === '#case-02') return { view: 'pipeline', scrollTo: null, pipeCase: '02' };
-    if (h === '#/pipeline/03' || h === '#case-03') return { view: 'pipeline', scrollTo: null, pipeCase: '03' };
-    if (h === '#/pipeline/04' || h === '#case-04') return { view: 'pipeline', scrollTo: null, pipeCase: '04' };
-    if (h === '#/about') return { view: 'about', scrollTo: null, pipeCase: '01' };
-    if (h === '#/contact' || h === '#contact') return { view: 'about', scrollTo: '#contact', pipeCase: '01' };
-    if (h === '#skills' || h === '#method' || h === '#deliver') return { view: 'about', scrollTo: h, pipeCase: '01' };
-    return { view: 'home', scrollTo: null, pipeCase: '01' };
+    if (!h || h === '#' || h === '#/' || h === '#top') return { view: 'home', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#home-hub' || h === '#home-homework') return { view: 'home', scrollTo: h, pipeCase: '01', hwItem: '01' };
+    if (h === '#/work/01' || h === '#render-works' || h === '#work-01') return { view: 'work-01', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/work/02' || h === '#work-02') return { view: 'work-02', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/work/03' || h === '#work-03') return { view: 'work-03', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/dorm' || h === '#feature') return { view: 'dorm', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/pipeline' || h === '#cases' || h === '#/pipeline/01' || h === '#case-01') return { view: 'pipeline', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/pipeline/02' || h === '#case-02') return { view: 'pipeline', scrollTo: null, pipeCase: '02', hwItem: '01' };
+    if (h === '#/pipeline/03' || h === '#case-03') return { view: 'pipeline', scrollTo: null, pipeCase: '03', hwItem: '01' };
+    if (h === '#/pipeline/04' || h === '#case-04') return { view: 'pipeline', scrollTo: null, pipeCase: '04', hwItem: '01' };
+    if (h === '#/homework' || h === '#homework' || h === '#/homework/01' || h === '#hw-01') return { view: 'homework', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/homework/02' || h === '#hw-02') return { view: 'homework', scrollTo: null, pipeCase: '01', hwItem: '02' };
+    if (h === '#/homework/03' || h === '#hw-03') return { view: 'homework', scrollTo: null, pipeCase: '01', hwItem: '03' };
+    if (h === '#/homework/04' || h === '#hw-04') return { view: 'homework', scrollTo: null, pipeCase: '01', hwItem: '04' };
+    if (h === '#/about') return { view: 'about', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/contact' || h === '#contact') return { view: 'about', scrollTo: '#contact', pipeCase: '01', hwItem: '01' };
+    if (h === '#skills' || h === '#method' || h === '#deliver') return { view: 'about', scrollTo: h, pipeCase: '01', hwItem: '01' };
+    return { view: 'home', scrollTo: null, pipeCase: '01', hwItem: '01' };
   }
 
   var currentView = null;
@@ -2315,6 +2649,9 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     if (currentView && currentView !== viewKey) {
       if (currentView === 'home' && heroVid && !heroVid.paused) {
         try { heroVid.pause(); } catch(err) {}
+      }
+      if (currentView === 'homework') {
+        pauseHomeworkVideos();
       }
       if (currentView === 'dorm') {
         playerCtl.setActiveView(false);
@@ -2329,6 +2666,9 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
 
     if (viewKey === 'pipeline') {
       setPipelineCase(route.pipeCase);
+    }
+    if (viewKey === 'homework') {
+      setHomeworkItem(route.hwItem);
     }
     if (viewKey === 'dorm') {
       playerCtl.setActiveView(true);
