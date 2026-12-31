@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄健 · 渲染向游戏技术美术作品集 | UE 5.9 RDG / Shader / MegaLights · 毕业设计</title>
-<meta name="description" content="黄健的渲染向游戏技术美术作品集。三大 UE 5.9 实机渲染专题：动态气象 Substrate 环境材质、C++ FSceneViewExtension + RDG + HLSL 插件 TacticalScanPass、RTX 4060 GPU 帧剖析与 MegaLights 对比（-70.8% 帧耗）；另附 62,945 行 C++ 宿舍消防实训毕设与 Blender 程序化管线作为工程底座。">
+<meta name="description" content="黄健的渲染向游戏技术美术作品集。四大 UE 5.9 实机渲染专题：动态气象 Substrate 环境材质、C++ FSceneViewExtension + RDG + HLSL 插件 TacticalScanPass、RTX 4060 GPU 帧剖析与 MegaLights 对比（-70.8% 帧耗），以及二次元风格化渲染与全程序化高精度建模（樱花鸟居溪谷，1080p 60 FPS）；另附 62,945 行 C++ 宿舍消防实训毕设与 Blender 程序化管线作为工程底座。">
 <meta name="theme-color" content="#070B0E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="黄健 · 渲染向游戏技术美术作品集">
-<meta property="og:description" content="UE 5.9 实机综合主片 (54s) · TacticalScanPass RDG 0.128 ms · GPU 优化 -70.8% · MegaLights -25.1% · 74,597 行 UE5 C++/HLSL">
+<meta property="og:description" content="UE 5.9 实机综合主片 (54s) · TacticalScanPass RDG 0.128 ms · GPU 优化 -70.8% · MegaLights -25.1% · 樱花鸟居溪谷 60 FPS · 77,112 行 UE5 C++/HLSL">
 <meta property="og:image" content="assets/hero-reel-poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070B0E'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' fill='none' stroke='%2345C7B8' stroke-opacity='.6'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' fill='%2345C7B8' text-anchor='middle'%3EHJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
@@ -684,7 +684,7 @@ video.video-slot{object-fit:cover;background:#000}
 .hub-head p{font-size:12.5px;color:var(--dim);line-height:1.6}
 
 .hub-grid-3{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
 }
 .hub-card{
   position:relative;display:flex;flex-direction:column;min-width:0;
@@ -1073,7 +1073,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
           <span>UE5 渲染向</span><span class="sep">/</span><span>HLSL &amp; RDG</span><span class="sep">/</span><span>GPU 性能剖析</span><span class="sep">/</span><span>工具管线</span>
         </div>
         <p class="hero-lead">
-          聚焦 <b>UE 5.9 实时渲染管线与性能优化</b>：交付三大本机实机渲染专题——动态气象 Substrate 环境材质、自研 C++ <b><span class="num">FSceneViewExtension</span> + RDG + HLSL</b> 插件（<code>TacticalScanPass</code>，Post-TSR HDR 注入 <b><span class="num">0.128 ms</span></b>）、以及 RTX 4060 Laptop 实测 <b><span class="num">-70.8%</span></b> 帧耗优化、MegaLights 15 光源对比与零耦合双门禁。另有 <b><span class="num">62,945</span> 行 C++</b> 宿舍消防实训毕设（195 项测试 0 失败）与 Blender 程序化管线作为工程底座。
+          聚焦 <b>UE 5.9 实时渲染管线与性能优化</b>：交付四大本机实机渲染专题——动态气象 Substrate 环境材质、自研 C++ <b><span class="num">FSceneViewExtension</span> + RDG + HLSL</b> 插件（<code>TacticalScanPass</code>，Post-TSR HDR 注入 <b><span class="num">0.128 ms</span></b>）、RTX 4060 Laptop 实测 <b><span class="num">-70.8%</span></b> 帧耗优化 / MegaLights 与零耦合双门禁，以及二次元风格化渲染与全程序化高精度建模（<b>Sakura Torii Valley</b>，33 个 GLB / 49.4 万面，1080p 满锁 <b><span class="num">60 FPS</span></b>）。另有 <b><span class="num">62,945</span> 行 C++</b> 宿舍消防实训毕设（195 项测试 0 失败）与 Blender 程序化管线作为工程底座。
         </p>
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" data-scroll="#home-hub">浏览作品目录 <span class="mono">↓</span></button>
@@ -1102,7 +1102,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
             <button type="button" data-seek="39.5"><b>00:40</b>03 优化与 MegaLights</button>
           </div>
         </div>
-        <div class="hero-vertical">UE 5.9 / RDG / SUBSTRATE / MEGALIGHTS</div>
+        <div class="hero-vertical">UE 5.9 / RDG / SUBSTRATE / CEL-TOON</div>
       </div>
     </div>
 
@@ -1124,9 +1124,9 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
         <div class="metric-note">26.40 → 19.76 ms · ShadowDepths -70.6%</div>
       </div>
       <div class="metric">
-        <div class="metric-val"><span data-count="74597">74,597</span><small>行</small></div>
+        <div class="metric-val"><span data-count="77112">77,112</span><small>行</small></div>
         <div class="metric-label">UE5 C++ / HLSL 总量</div>
-        <div class="metric-note">毕设 62,945 + UE 5.9 渲染 11,652</div>
+        <div class="metric-note">毕设 62,945 + UE 5.9 渲染 14,167（+ 6,018 Python）</div>
       </div>
       <div class="metric">
         <div class="metric-val">7/8<small>PASS</small></div>
@@ -1145,7 +1145,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
         <p>完整实测图集、对比滑块、源码解析与 11 帧交互演示均收进各自独立视图，避免长页堆叠。</p>
       </div>
 
-      <!-- 3 列核心渲染专题卡片 -->
+      <!-- 4 张核心渲染专题卡片（2×2 栅格） -->
       <div class="hub-grid-3">
         <a class="hub-card" href="#/work/01">
           <div class="hub-thumb">
@@ -1198,6 +1198,24 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
               <span><b>7/8</b> PASS</span>
             </div>
             <div class="hub-foot"><span>进入堆栈拆解与报表</span><span class="arr">→</span></div>
+          </div>
+        </a>
+
+        <a class="hub-card" href="#/work/04">
+          <div class="hub-thumb">
+            <img src="assets/w4-hero.jpg" loading="lazy" alt="WORK 04 樱花鸟居溪谷 UE 5.9 二次元风格化渲染与高精度建模实机画面" width="1600" height="900">
+            <span class="hub-no">WORK 04</span>
+            <span class="hub-badge">风格化 · 程序化建模</span>
+          </div>
+          <div class="hub-body">
+            <h3>樱花鸟居溪谷：二次元渲染与高精度建模</h3>
+            <p>UE 5.9 混合赛璐璐管线、Pre-TSR CustomStencil 分级墨线、33 个 Python 程序化高精度 GLB 与原生 Slate 中文 HUD。</p>
+            <div class="hub-stats">
+              <span><b>10/13</b> 满锁 60 FPS</span>
+              <span><b>33</b> GLB / 49.4w 面</span>
+              <span><b>6</b> 模态 TA 拆解</span>
+            </div>
+            <div class="hub-foot"><span>进入昼夜滑块与拆解图集</span><span class="arr">→</span></div>
           </div>
         </a>
       </div>
@@ -1381,6 +1399,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
         <a href="#/work/01" class="is-active">WORK 01 暴雨材质</a>
         <a href="#/work/02" class="">WORK 02 RDG 插件</a>
         <a href="#/work/03" class="">WORK 03 MegaLights</a>
+        <a href="#/work/04" class="">WORK 04 二次元渲染</a>
       </div>
     </div>
 <!-- ===== R-01 作品 1 ===== -->
@@ -1453,6 +1472,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
         <a href="#/work/01" class="">WORK 01 暴雨材质</a>
         <a href="#/work/02" class="is-active">WORK 02 RDG 插件</a>
         <a href="#/work/03" class="">WORK 03 MegaLights</a>
+        <a href="#/work/04" class="">WORK 04 二次元渲染</a>
       </div>
     </div>
 <!-- ===== R-02 作品 2 ===== -->
@@ -1548,6 +1568,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
         <a href="#/work/01" class="">WORK 01 暴雨材质</a>
         <a href="#/work/02" class="">WORK 02 RDG 插件</a>
         <a href="#/work/03" class="is-active">WORK 03 MegaLights</a>
+        <a href="#/work/04" class="">WORK 04 二次元渲染</a>
       </div>
     </div>
 <!-- ===== R-03 作品 3 ===== -->
@@ -1629,6 +1650,113 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     </article>
     <nav class="view-pager" aria-label="专题翻页">
       <a class="pager-link pager-prev" href="#/work/02"><span>←</span><div><small>上一专题 · WORK 02</small><span>TacticalScanPass RDG 插件</span></div></a>
+      <a class="pager-link pager-home" href="#/">返回主页</a>
+      <a class="pager-link pager-next" href="#/work/04"><div><small>下一专题 · WORK 04</small><span>樱花鸟居溪谷 · 二次元渲染与建模</span></div><span>→</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= 视图 4B：WORK 04 ================= -->
+<section class="view view-detail" id="view-work-04" data-view="work-04" hidden>
+  <div class="wrap">
+    <div class="view-bar">
+      <div class="view-bar-left">
+        <a class="back-btn" href="#/">← 返回主页</a>
+        <span class="crumb">主页 / 核心渲染专题 / <b>WORK 04</b></span>
+      </div>
+      <div class="sub-tabs" role="navigation" aria-label="渲染专题切换">
+        <a href="#/work/01" class="">WORK 01 暴雨材质</a>
+        <a href="#/work/02" class="">WORK 02 RDG 插件</a>
+        <a href="#/work/03" class="">WORK 03 MegaLights</a>
+        <a href="#/work/04" class="is-active">WORK 04 二次元渲染</a>
+      </div>
+    </div>
+<!-- ===== R-04 作品 4 ===== -->
+    <article class="case" id="work-04">
+      <div class="case-head">
+        <div class="case-no">WORK<b>04</b></div>
+        <div class="case-title">
+          <h3>樱花鸟居溪谷：二次元风格化渲染与全程序化高精度建模</h3>
+          <p class="case-sub">MPC_AnimeToon · Pre-TSR 分级 Sobel 墨线 · 33 个高精度程序化 GLB · 原生 Slate 中文 HUD</p>
+        </div>
+        <div class="case-tags">
+          <span class="tag tag--new">UE 5.9 · Cel-Shading</span>
+          <span class="tag">程序化建模 / TA</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-media">
+          <div class="compare" style="--pos:50%">
+            <img src="assets/w4-hero.jpg" loading="lazy" alt="盛夏晴空预设下的樱花鸟居溪谷主景（56.5 FPS）" width="1600" height="900">
+            <img class="cmp-after" src="assets/w4-night.jpg" loading="lazy" alt="萤火神社夜预设下的樱花鸟居溪谷，仅夜间显现的萤火虫与参道暖光石灯笼（59.0 FPS）" width="1600" height="900">
+            <span class="cmp-tag l">盛夏晴空 · 56.5 FPS</span><span class="cmp-tag r">萤火神社夜 · 59.0 FPS</span>
+            <div class="cmp-line"></div><div class="cmp-knob">⇆</div>
+            <input type="range" min="0" max="100" value="50" aria-label="拖动对比盛夏晴空与萤火神社夜">
+          </div>
+          <p class="caption">拖动滑块对比同机位 24h 连续昼夜循环：<code>NightStarFactor</code> 同时驱动天空星海、仅夜间显现的 Lissajous 萤火虫与 10 盏可单独开关的参道暖光石灯笼。</p>
+          <div class="chart">
+            <div class="chart-title"><span>1080p 实机帧耗对比 (ms)</span><span>RTX 4060 Laptop · 60 FPS 锁帧线 16.67 ms</span></div>
+            <div class="bar-row zero">
+              <span class="bar-label">参道神社 (shot_shrine)</span>
+              <div class="bar-track"><div class="bar" data-w="94.2"></div></div>
+              <span class="bar-val">16.67 ms</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">Quinn 桥面 (character)</span>
+              <div class="bar-track"><div class="bar" data-w="94.2"></div></div>
+              <span class="bar-val">16.67 ms</span>
+            </div>
+            <div class="bar-row zero">
+              <span class="bar-label">瀑布巨岩 (shot_2)</span>
+              <div class="bar-track"><div class="bar" data-w="94.2"></div></div>
+              <span class="bar-val">16.67 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">萤火神社夜 (night)</span>
+              <div class="bar-track"><div class="bar" data-w="95.8"></div></div>
+              <span class="bar-val">16.96 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">主景晴空 (shot_1)</span>
+              <div class="bar-track"><div class="bar" data-w="100"></div></div>
+              <span class="bar-val">17.70 ms</span>
+            </div>
+          </div>
+          <div class="plate-grid-2">
+            <figure class="plate">
+              <img class="zoomable" src="assets/w4-shrine.jpg" loading="lazy" alt="46 级三拼倒角花岗岩踏步、连续弧形挡土墙与外置鸟居石墩实机画面" width="1600" height="900">
+              <figcaption><b>高精度参道与神社建筑</b><span>46 级踏步 · 连续弧形挡墙 · 外置鸟居石墩</span></figcaption>
+            </figure>
+            <figure class="plate">
+              <img class="zoomable" src="assets/w4-character.jpg" loading="lazy" alt="官方 UE 5.9 Quinn 站在 23,148 面朱红太鼓桥上，左侧为中空石水槽手水舍" width="1600" height="900">
+              <figcaption><b>官方 Quinn 与太鼓桥 / 手水舍</b><span>23,148 面桥体 · 镂空石水槽 · 6 项交互</span></figcaption>
+            </figure>
+          </div>
+          <div class="plate-grid-2" style="margin-top:12px">
+            <figure class="plate">
+              <img class="zoomable" src="assets/w4-waterfall.jpg" loading="lazy" alt="自适应密度瀑布水面与 5,120 面层理花岗岩巨岩" width="1600" height="900">
+              <figcaption><b>瀑布与 5,120 面层理巨岩</b><span>自适应水面 · SSR/IOR 折射 · 0 漏缝</span></figcaption>
+            </figure>
+            <figure class="plate">
+              <img class="zoomable" src="assets/w4-breakdown-grid.jpg" loading="lazy" alt="2×2 TA 拆解拼板：Clay 白模、世界法线、Pre-TSR Sobel 墨线与简体中文 Slate HUD" width="1600" height="900">
+              <figcaption><b>6 模态实时 TA 拆解与 Slate HUD</b><span>Clay / Normals / Pre-TSR 墨线 / 中文 HUD</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="case-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>问题</dt><dd>二次元自然溪谷与和风神社场景若全靠手工建白模，迭代成本高且坡地边界（灯笼、鸟居石座、曲率阶梯挡墙、踏脚石与水岸）极易悬空、穿模或锯齿；同时后处理描边若置于 TSR 之后易闪烁、VSM + 实时天光捕捉易拖垮帧率。</dd></div>
+            <div class="spec-row"><dt>约束</dt><dd>全程零第三方美术资源依赖（角色仅调用 UE 5.9 官方 Quinn + <code>ABP_Unarmed</code>），RTX 4060 Laptop 1080p 稳守 ~60 FPS，所有 33 个 GLB 须通过数学边界审计与实机 13 镜头全自动验收。</dd></div>
+            <div class="spec-row"><dt>方案</dt><dd>① 自研 Python 程序化 CAD/有机建模引擎（<code>add_beveled_box</code> / 无翻滚截面扫掠 <code>add_profile_sweep</code> / 回转车削 <code>add_lathe</code> / Catmull-Rom 样条管 + 5 条深埋 <code>-95 cm</code> 板根 / 球面法线转移 / 三股绞合注连绳）生成 <b>33 个高精度 GLB（493,800 唯一三角面）</b>与 46 张 <code>1024px</code> 手绘风贴图，并以共享解析函数 <code>forest_math.py</code> 整平山顶神祠、手水舍、绘马架及西桥头台地，生成连续弧形挡土墙 <code>SM_ShrineStairWalls</code> 与外置鸟居石墩；② UE 5.9 渲染管线采用 <code>MPC_AnimeToon</code> + <code>fwidth()</code> 解析抗锯齿 + <code>BL_SceneColorBeforeDOF</code>（Pre-TSR）<code>CustomStencil 0/1/2/3</code> 分级彩色 Sobel 墨线 + 3 级 1024px CSM + 静态天光动态染色 + Nanite 硬表面架构；③ 纯 C++（<b>2,515 行</b>）实现 <code>ControlRotation</code> 零抖动第三人称相机、6 项世界交互（10 盏石灯笼单独开关、鸟居祈福落樱风、山顶摇铃全亮灯、草蕨拨开、涉水涟漪、夜间萤火）与原生 Slate 简体中文 HUD。</dd></div>
+            <div class="spec-row"><dt>结果</dt><dd>全量 33 个 GLB 自动化几何与边界审计 <b>0 ERRORS</b>：10 盏石灯笼深埋余量 <span class="n">+56.3..+109.5 cm</span>、4 座鸟居内缘清出挡墙 <span class="n">166.9..184.0 cm</span>、神祠/绘马架/手水舍台地起伏 <span class="n">≤ 0.7 cm</span>、踏脚石出水 <span class="n">+8.5..+13.2 cm</span> 且入床 <span class="n">≥ 36.7 cm</span>、130 m 溪流岸缘全段埋深 <span class="n">≥ +3.1 cm</span>；13 张 1080p 自动验收中 <b>10/13 镜头满锁 60.0 FPS (16.67 ms)</b>，其余为 <span class="n">56.5–59.0 FPS</span>。</dd></div>
+            <div class="spec-row"><dt>剖析</dt><dd>初版 46 级阶梯采用独立直块路缘，在 9.24° S 弯处产生 25.2 cm 锯齿缺口且鸟居石座侵占路缘；拆分为「三拼倒角纯踏步 + 连续世界空间曲线挡墙 <code>SM_ShrineStairWalls</code> + 外置独立石墩」后彻底消除 Z-fighting 与穿模，并依托 UE 5.9 Nanite 让高面数建筑几乎零额外 GPU 负担。</dd></div>
+            <div class="spec-row spec-row--review"><dt>复盘</dt><dd>当前 13 张默认展示机位侧重全景与主视觉，后续可补充 Quinn 脚底、踏脚石与山顶本殿基座特写机位，并将部分远景树叶进一步转为 Impostor/LOD 以支持更大尺度开放场景。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+    <nav class="view-pager" aria-label="专题翻页">
+      <a class="pager-link pager-prev" href="#/work/03"><span>←</span><div><small>上一专题 · WORK 03</small><span>GPU 剖析与 MegaLights</span></div></a>
       <a class="pager-link pager-home" href="#/">返回主页</a>
       <a class="pager-link pager-next" href="#/dorm"><div><small>下一模块 · 工程底座</small><span>UE 5.4 宿舍消防实训毕设</span></div><span>→</span></a>
     </nav>
@@ -1798,7 +1926,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
 </section>
   <div class="wrap">
     <nav class="view-pager" aria-label="专题翻页">
-      <a class="pager-link pager-prev" href="#/work/03"><span>←</span><div><small>上一专题 · WORK 03</small><span>GPU 剖析与 MegaLights</span></div></a>
+      <a class="pager-link pager-prev" href="#/work/04"><span>←</span><div><small>上一专题 · WORK 04</small><span>樱花鸟居溪谷 · 二次元渲染与建模</span></div></a>
       <a class="pager-link pager-home" href="#/">返回主页</a>
       <a class="pager-link pager-next" href="#/pipeline"><div><small>下一模块 · 管线佐证</small><span>CASE 01–04 工程化证据</span></div><span>→</span></a>
     </nav>
@@ -2205,7 +2333,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
       </div>
       <div class="skill">
         <h3>引擎与客户端工程<span>Engine &amp; Systems</span></h3>
-        <p>UE 5.4 / 5.9：<em>74,597 行</em> C++/HLSL（毕设 62,945 + 渲染专题 11,652）、Subsystem 架构、纯 C++ UMG 设计令牌与组件库、Niagara、HISM 植被 WPO 交互、64 路分轨音频、195 项自动化测试框架、UAT Cook 打包。</p>
+        <p>UE 5.4 / 5.9：<em>77,112 行</em> C++/HLSL（毕设 62,945 + UE 5.9 渲染专题 14,167，另附 6,018 行 Python 程序化建模与管线脚本）、Subsystem 架构、纯 C++ UMG 设计令牌与组件库、原生 Slate 中文 HUD、Niagara、HISM 植被 WPO 交互、64 路分轨音频、195 项自动化测试框架、UAT Cook 打包。</p>
       </div>
       <div class="skill">
         <h3>程序化与成片工具<span>Pipeline &amp; Media</span></h3>
@@ -2317,7 +2445,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
   <div class="wrap footer-in">
     <p>
       数据口径：UE 5.9 渲染专题数据直接取自 RTX 4060 Laptop 实测 JSON（<code>work2_ab_metrics.json</code> / <code>dual_gate_report.json</code> / <code>shader_metrics_after.json</code>）；<br>
-      毕设底座数据对齐 STATUS.md（非空行口径：DormCampus 62,945 + UE 5.9 Work1 11,652 = 74,597 行）。
+      毕设底座数据对齐 STATUS.md（非空行口径：DormCampus 62,945 + Work1 11,652 + Work2 2,515 = 77,112 行 C++/HLSL，另附 Work2 6,018 行 Python）。
     </p>
     <span class="f-mark">黄健 · 渲染向技术美术作品集 · 2026.12</span>
   </div>
@@ -2345,6 +2473,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     'work-01': 'WORK 01 动态气象与 Substrate 材质 · ' + BASE_TITLE,
     'work-02': 'WORK 02 TacticalScanPass RDG 插件 · ' + BASE_TITLE,
     'work-03': 'WORK 03 GPU 剖析与 MegaLights · ' + BASE_TITLE,
+    'work-04': 'WORK 04 樱花鸟居溪谷 · 二次元渲染与建模 · ' + BASE_TITLE,
     'dorm': '工程底座 · UE 5.4 宿舍消防实训毕设 · ' + BASE_TITLE,
     'pipeline': '管线与工程佐证 · ' + BASE_TITLE,
     'homework': '作业栏 · ' + BASE_TITLE,
@@ -2355,6 +2484,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     'work-01': 'render',
     'work-02': 'render',
     'work-03': 'render',
+    'work-04': 'render',
     'dorm': 'dorm',
     'pipeline': 'pipeline',
     'homework': 'homework',
@@ -2626,6 +2756,7 @@ a.hub-card:hover .hub-foot .arr,.hub-link-head:hover .arr{transform:translateX(4
     if (h === '#/work/01' || h === '#render-works' || h === '#work-01') return { view: 'work-01', scrollTo: null, pipeCase: '01', hwItem: '01' };
     if (h === '#/work/02' || h === '#work-02') return { view: 'work-02', scrollTo: null, pipeCase: '01', hwItem: '01' };
     if (h === '#/work/03' || h === '#work-03') return { view: 'work-03', scrollTo: null, pipeCase: '01', hwItem: '01' };
+    if (h === '#/work/04' || h === '#work-04') return { view: 'work-04', scrollTo: null, pipeCase: '01', hwItem: '01' };
     if (h === '#/dorm' || h === '#feature') return { view: 'dorm', scrollTo: null, pipeCase: '01', hwItem: '01' };
     if (h === '#/pipeline' || h === '#cases' || h === '#/pipeline/01' || h === '#case-01') return { view: 'pipeline', scrollTo: null, pipeCase: '01', hwItem: '01' };
     if (h === '#/pipeline/02' || h === '#case-02') return { view: 'pipeline', scrollTo: null, pipeCase: '02', hwItem: '01' };
